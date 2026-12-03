@@ -1,0 +1,6 @@
+.lake/
+build/
+*.olean
+*.ilean
+.DS_Store
+source/arxiv/e-print

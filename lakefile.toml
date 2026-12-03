@@ -1,0 +1,18 @@
+name = "GMSFK2"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["GMSFK2"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Re-uses the formalization of Gwynne–Mao–Sun, "FK planar maps I: cone times".
+[[require]]
+name = "GMSConeTimes"
+path = "../gms-cone-times-lean"
+
+[[lean_lib]]
+name = "GMSFK2"

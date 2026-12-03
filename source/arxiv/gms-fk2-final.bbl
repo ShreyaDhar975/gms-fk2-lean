@@ -1,0 +1,286 @@
+\def\cprime{$'$}
+\begin{thebibliography}{BBG12b}
+
+\bibitem[BBG12a]{bbg-loop-models}
+G.~Borot, J.~Bouttier, and E.~Guitter.
+\newblock Loop models on random maps via nested loops: the case of domain
+  symmetry breaking and application to the {P}otts model.
+\newblock {\em J. Phys. A}, 45(49):494017, 35, 2012, \arxiv{1207.4878}.
+  \MR{2999735}
+
+\bibitem[BBG12b]{bbg-bending}
+G.~Borot, J.~Bouttier, and E.~Guitter.
+\newblock More on the {$O(n)$} model on random maps via nested loops: loops
+  with bending energy.
+\newblock {\em J. Phys. A}, 45(27):275206, 32, 2012, \arxiv{1202.5521}.
+  \MR{2947230}
+
+\bibitem[BE11]{borot-eynard-o-n-enumeration}
+G.~Borot and B.~Eynard.
+\newblock Enumeration of maps with self-avoiding loops and the {$O(n)$} model
+  on random lattices of all topologies.
+\newblock {\em J. Stat. Mech. Theory Exp.}, (1):P01010, 62, 2011,
+  \arxiv{0910.5896}. \MR{2770626 (2012f:82043)}
+
+\bibitem[Ber07]{bernardi-maps}
+O.~Bernardi.
+\newblock Bijective counting of tree-rooted maps and shuffles of parenthesis
+  systems.
+\newblock {\em Electron. J. Combin.}, 14(1):Research Paper 9, 36 pp.
+  (electronic), 2007. \MR{2285813 (2007m:05125)}
+
+\bibitem[Ber08]{bernardi-sandpile}
+O.~Bernardi.
+\newblock Tutte polynomial, subgraphs, orientations and sandpile model: new
+  connections via embeddings.
+\newblock {\em Electron. J. Combin.}, 15(1):Research Paper 109, 53, 2008,
+  \arxiv{math/0612003}. \MR{2438581 (2009f:05110)}
+
+\bibitem[BGT87]{reg-var-book}
+N.~H. Bingham, C.~M. Goldie, and J.~L. Teugels.
+\newblock {\em Regular variation}, volume~27 of {\em Encyclopedia of
+  Mathematics and its Applications}.
+\newblock Cambridge University Press, Cambridge, 1987. \MR{898871 (88i:26004)}
+
+\bibitem[BJM14]{bjm-uniform}
+J.~Bettinelli, E.~Jacob, and G.~Miermont.
+\newblock The scaling limit of uniform random plane maps, {\it via} the
+  {A}mbj\o rn-{B}udd bijection.
+\newblock {\em Electron. J. Probab.}, 19:no. 74, 16, 2014, 1312.5842.
+  \MR{3256874}
+
+\bibitem[BLR15]{blr-exponents}
+N.~{Berestycki}, B.~{Laslier}, and G.~{Ray}.
+\newblock {Critical exponents on Fortuin--Kasteleyn weighted planar maps}.
+\newblock {\em ArXiv e-prints}, February 2015, \arxiv{1502.00450}.
+
+\bibitem[Bor16]{borot-comm}
+G.~Borot.
+\newblock Private communication, 2016.
+
+\bibitem[{Che}15]{chen-fk}
+L.~{Chen}.
+\newblock {Basic properties of the infinite critical-FK random map}.
+\newblock {\em ArXiv e-prints}, February 2015, \arxiv{1502.01013}.
+
+\bibitem[DMS14]{wedges}
+B.~{Duplantier}, J.~{Miller}, and S.~{Sheffield}.
+\newblock {Liouville quantum gravity as a mating of trees}.
+\newblock {\em ArXiv e-prints}, September 2014, \arxiv{1409.7055}.
+
+\bibitem[Don91]{doney-bivariate}
+R.~A. Doney.
+\newblock A bivariate local limit theorem.
+\newblock {\em J. Multivariate Anal.}, 36(1):95--102, 1991. \MR{1094270
+  (92e:60041)}
+
+\bibitem[DS11]{shef-kpz}
+B.~Duplantier and S.~Sheffield.
+\newblock Liouville quantum gravity and {KPZ}.
+\newblock {\em Invent. Math.}, 185(2):333--393, 2011, \arxiv{1206.0212}.
+  \MR{2819163 (2012f:81251)}
+
+\bibitem[Dur10]{durrett}
+R.~Durrett.
+\newblock {\em Probability: theory and examples}.
+\newblock Cambridge Series in Statistical and Probabilistic Mathematics.
+  Cambridge University Press, Cambridge, fourth edition, 2010. \MR{2722836
+  (2011e:60001)}
+
+\bibitem[DW15a]{dw-cones}
+D.~Denisov and V.~Wachtel.
+\newblock Random walks in cones.
+\newblock {\em Ann. Probab.}, 43(3):992--1044, 2015, \arxiv{1110.1254}.
+  \MR{3342657}
+
+\bibitem[DW15b]{dw-limit}
+J.~{Duraj} and V.~{Wachtel}.
+\newblock {Invariance principles for random walks in cones}.
+\newblock {\em ArXiv e-prints}, August 2015, \arxiv{1508.07966}.
+
+\bibitem[Dyn55]{dynkin-limits}
+E.~B. Dynkin.
+\newblock Some limit theorems for sums of independent random quantities with
+  infinite mathematical expectations.
+\newblock {\em Izv. Akad. Nauk SSSR. Ser. Mat.}, 19:247--266, 1955. \MR{0076214
+  (17,865b)}
+
+\bibitem[EZ92]{ez-o-n-model}
+B.~Eynard and J.~Zinn–Justin.
+\newblock The {O(n)} model on a random surface: critical points and large order
+  behaviour.
+\newblock {\em Nucl. Phys.}, B386:558--591, 1992, \arxiv{hep-th/9204082}.
+
+\bibitem[Gar11]{garbit-cone-walk}
+R.~Garbit.
+\newblock A central limit theorem for two-dimensional random walks in a cone.
+\newblock {\em Bull. Soc. Math. France}, 139(2):271--286, 2011,
+  \arxiv{0911.4774}. \MR{2828570 (2012e:60095)}
+
+\bibitem[GK54]{gk-limit-theorems}
+B.~V. Gnedenko and A.~N. Kolmogorov.
+\newblock {\em Limit distributions for sums of independent random variables}.
+\newblock Addison-Wesley Publishing Company, Inc., Cambridge, Mass., 1954.
+\newblock Translated and annotated by K. L. Chung. With an Appendix by J. L.
+  Doob. \MR{0062975}
+
+\bibitem[GK89]{gk-o-n-model}
+M.~Gaudin and I.~Kostov.
+\newblock {O(n)} model on a fluctuating planar lattice. {S}ome exact results.
+\newblock {\em Phys. Lett. B}, 220:200--206, 1989, \arxiv{0809.3985}.
+
+\bibitem[GM17]{gwynne-miller-cle}
+E.~Gwynne and J.~Miller.
+\newblock Convergence of the topology of critical {Fortuin-Kasteleyn} planar
+  maps to that of {CLE$_\kappa$} on a {Liouville} quantum surface.
+\newblock In preparation, 2017.
+
+\bibitem[GMS15]{gms-burger-cone}
+E.~{Gwynne}, C.~{Mao}, and X.~{Sun}.
+\newblock {Scaling limits for the critical Fortuin-Kasteleyn model on a random
+  planar map I: cone times}.
+\newblock {\em ArXiv e-prints}, February 2015, \arxiv{1502.00546}.
+
+\bibitem[GS15a]{gms-burger-local}
+E.~{Gwynne} and X.~{Sun}.
+\newblock {Scaling limits for the critical Fortuin-Kasteleyn model on a random
+  planar map II: local estimates and empty reduced word exponent}.
+\newblock {\em ArXiv e-prints}, May 2015, \arxiv{1505.03375}.
+
+\bibitem[GS15b]{gms-burger-finite}
+E.~{Gwynne} and X.~{Sun}.
+\newblock {Scaling limits for the critical Fortuin-Kasteleyn model on a random
+  planar map III: finite volume case}.
+\newblock {\em ArXiv e-prints}, October 2015, \arxiv{1510.06346}.
+
+\bibitem[Lam62]{lamperti-limits}
+J.~Lamperti.
+\newblock An invariance principle in renewal theory.
+\newblock {\em Ann. Math. Statist.}, 33:685--696, 1962. \MR{0137176 (25 \#632)}
+
+\bibitem[{Le }13]{legall-uniqueness}
+J.-F. {Le Gall}.
+\newblock Uniqueness and universality of the {B}rownian map.
+\newblock {\em Ann. Probab.}, 41(4):2880--2960, 2013, \arxiv{1105.4842}.
+  \MR{3112934}
+
+\bibitem[Mie13]{miermont-brownian-map}
+G.~Miermont.
+\newblock The {B}rownian map is the scaling limit of uniform random plane
+  quadrangulations.
+\newblock {\em Acta Math.}, 210(2):319--401, 2013, \arxiv{1104.1606}.
+  \MR{3070569}
+
+\bibitem[MS13]{ig4}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Imaginary geometry IV: interior rays, whole-plane reversibility, and
+  space-filling trees}.
+\newblock {\em Probab. Theory Related Fields}, to appear, 2013,
+  \arxiv{1302.4738}.
+
+\bibitem[MS15a]{tbm-characterization}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {An axiomatic characterization of the Brownian map}.
+\newblock {\em ArXiv e-prints}, June 2015, \arxiv{1506.03806}.
+
+\bibitem[MS15b]{lqg-tbm1}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map I: The QLE(8/3,0)
+  metric}.
+\newblock {\em ArXiv e-prints}, July 2015, \arxiv{1507.00719}.
+
+\bibitem[MS15c]{sphere-constructions}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity spheres as matings of finite-diameter
+  trees}.
+\newblock {\em ArXiv e-prints}, June 2015, \arxiv{1506.03804}.
+
+\bibitem[MS16a]{ig3}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Imaginary geometry III: reversibility of SLE$_\kappa$ for $\kappa
+  \in (4,8)$}.
+\newblock {\em Annals of Mathematics}, 184(2):455--486, 2016,
+  \arxiv{1201.1498}.
+
+\bibitem[MS16b]{lqg-tbm2}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map II: geodesics and
+  continuity of the embedding}.
+\newblock {\em ArXiv e-prints}, May 2016, \arxiv{1605.03563}.
+
+\bibitem[MS16c]{lqg-tbm3}
+J.~{Miller} and S.~{Sheffield}.
+\newblock {Liouville quantum gravity and the Brownian map III: the conformal
+  structure is determined}.
+\newblock {\em ArXiv e-prints}, August 2016, \arxiv{1608.05391}.
+
+\bibitem[MS16d]{ig1}
+J.~Miller and S.~Sheffield.
+\newblock Imaginary geometry {I}: interacting {SLE}s.
+\newblock {\em Probab. Theory Related Fields}, 164(3-4):553--705, 2016,
+  \arxiv{1201.1496}. \MR{3477777}
+
+\bibitem[MS16e]{ig2}
+J.~Miller and S.~Sheffield.
+\newblock Imaginary geometry {II}: {R}eversibility of {$\operatorname{SLE}\sb
+  \kappa(\rho\sb 1;\rho\sb 2)$} for {$\kappa\in(0,4)$}.
+\newblock {\em Ann. Probab.}, 44(3):1647--1722, 2016, \arxiv{1201.1497}.
+  \MR{3502592}
+
+\bibitem[Mul67]{mullin-maps}
+R.~C. Mullin.
+\newblock On the enumeration of tree-rooted maps.
+\newblock {\em Canad. J. Math.}, 19:174--183, 1967. \MR{0205882 (34 \#5708)}
+
+\bibitem[Sch97]{schaeffer-bijection}
+G.~Schaeffer.
+\newblock Bijective census and random generation of {E}ulerian planar maps with
+  prescribed vertex degrees.
+\newblock {\em Electron. J. Combin.}, 4(1):Research Paper 20, 14 pp.\
+  (electronic), 1997. \MR{1465581 (98g:05074)}
+
+\bibitem[She09]{shef-cle}
+S.~Sheffield.
+\newblock Exploration trees and conformal loop ensembles.
+\newblock {\em Duke Math. J.}, 147(1):79--129, 2009, \arxiv{math/0609167}.
+  \MR{2494457 (2010g:60184)}
+
+\bibitem[She16a]{shef-zipper}
+S.~Sheffield.
+\newblock Conformal weldings of random surfaces: {SLE} and the quantum gravity
+  zipper.
+\newblock {\em Ann. Probab.}, 44(5):3474--3545, 2016, \arxiv{1012.4797}.
+  \MR{3551203}
+
+\bibitem[She16b]{shef-burger}
+S.~Sheffield.
+\newblock Quantum gravity and inventory accumulation.
+\newblock {\em Ann. Probab.}, 44(6):3804--3848, 2016, \arxiv{1108.2241}.
+  \MR{3572324}
+
+\bibitem[Shi85]{shimura-cone}
+M.~Shimura.
+\newblock Excursions in a cone for two-dimensional {B}rownian motion.
+\newblock {\em J. Math. Kyoto Univ.}, 25(3):433--443, 1985. \MR{807490
+  (87a:60095)}
+
+\bibitem[Shi91]{shimura-cone-walk}
+M.~Shimura.
+\newblock A limit theorem for two-dimensional random walk conditioned to stay
+  in a cone.
+\newblock {\em Yokohama Math. J.}, 39(1):21--36, 1991. \MR{1137264 (93b:60153)}
+
+\bibitem[SW12]{shef-werner-cle}
+S.~Sheffield and W.~Werner.
+\newblock Conformal loop ensembles: the {M}arkovian characterization and the
+  loop-soup construction.
+\newblock {\em Ann. of Math. (2)}, 176(3):1827--1917, 2012, \arxiv{1006.2374}.
+  \MR{2979861}
+
+\bibitem[SW16]{sun-wilson-unicycle}
+X.~Sun and D.~B. Wilson.
+\newblock Sandpiles and unicycles on random planar maps.
+\newblock {\em Electron. Commun. Probab.}, 21:Paper No. 57, 12, 2016,
+  \arxiv{1506.08881}. \MR{3548769}
+
+\end{thebibliography}
