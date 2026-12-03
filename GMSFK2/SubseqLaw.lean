@@ -144,5 +144,133 @@ lemma tail_approx_above {X : Ω → ℝ} (hX : Measurable X) (b : ℝ) {ε : ℝ
   refine ⟨t, ht.1, hna, lt_of_lt_of_le hk ?_⟩
   exact measureReal_mono (fun ω hω => by simp only [B, mem_setOf_eq] at hω ⊢; linarith [ht.2])
 
+/-! ### The lemma -/
+
+/-- A real number `ρ ∈ (0, 1)` with `ρ^α > θ`, for `θ < 1`. -/
+lemma exists_rpow_gt {α θ : ℝ} (hα : 0 < α) (hθ : θ < 1) :
+    ∃ ρ, 0 < ρ ∧ ρ < 1 ∧ θ < ρ ^ α := by
+  have hc : ContinuousAt (fun ρ : ℝ => ρ ^ α) 1 := Real.continuousAt_rpow_const 1 α (Or.inl one_ne_zero)
+  have hev := hc.eventually (lt_mem_nhds (show θ < (1 : ℝ) ^ α by rw [Real.one_rpow]; exact hθ))
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  refine ⟨max (1 / 2) (1 - δ / 2), by positivity, max_lt (by norm_num) (by linarith), hball ?_⟩
+  rw [Real.dist_eq, abs_lt]
+  constructor
+  · have := le_max_right (1 / 2 : ℝ) (1 - δ / 2); linarith
+  · have := max_lt (show (1 / 2 : ℝ) < 1 by norm_num) (show 1 - δ / 2 < 1 by linarith); linarith
+
+/-- A real number `ρ > 1` with `ρ^α < θ`, for `θ > 1`. -/
+lemma exists_rpow_lt {α θ : ℝ} (hα : 0 < α) (hθ : 1 < θ) :
+    ∃ ρ, 1 < ρ ∧ ρ ^ α < θ := by
+  have hc : ContinuousAt (fun ρ : ℝ => ρ ^ α) 1 := Real.continuousAt_rpow_const 1 α (Or.inl one_ne_zero)
+  have hev := hc.eventually (gt_mem_nhds (show (1 : ℝ) ^ α < θ by rw [Real.one_rpow]; exact hθ))
+  obtain ⟨δ, hδ, hball⟩ := Metric.eventually_nhds_iff.1 hev
+  refine ⟨1 + δ / 2, by linarith, hball ?_⟩
+  rw [Real.dist_eq, abs_lt]; constructor <;> linarith
+
+/-- The setting of Lemma `prop-subsequence-law`. -/
+structure SubseqSetting (P : Measure Ω) (α q : ℝ) (S : ℕ → Ω → ℝ) (N : ℕ → Ω → ℕ) (X : Ω → ℝ) :
+    Prop where
+  hα : 0 < α
+  hq : 0 < q
+  hSm : ∀ m, Measurable (S m)
+  hS0 : ∀ m ω, 0 ≤ S m ω
+  mono : ∀ ω, Monotone fun m => S m ω
+  hNm : ∀ n, Measurable (N n)
+  hN : ∀ᵐ ω ∂P, Tendsto (fun n => (N n ω : ℝ) / n) atTop (𝓝 q)
+  hX : Measurable X
+  conv : TailConv P (fun n ω => (n : ℝ) ^ (-α) * S (N n ω) ω) X
+
+lemma rpow_neg_mul_lt_iff {m a s α : ℝ} (hm : 0 < m) :
+    a < m ^ (-α) * s ↔ a * m ^ α < s := by
+  rw [Real.rpow_neg hm.le, ← div_eq_inv_mul, lt_div_iff₀ (Real.rpow_pos_of_pos hm α)]
+
+/-- The upper bound. -/
+lemma SubseqSetting.upper {α q : ℝ} {S : ℕ → Ω → ℝ} {N : ℕ → Ω → ℕ} {X : Ω → ℝ}
+    (H : SubseqSetting P α q S N X) {a t : ℝ} (ha : 0 < a) (ht0 : 0 ≤ t)
+    (htb : t < a / q ^ (-α)) (hna : P {ω | X ω = t} = 0) {ε : ℝ} (hε : 0 < ε) :
+    ∀ᶠ m : ℕ in atTop, P.real {ω | a < (m : ℝ) ^ (-α) * S m ω} < P.real {ω | t < X ω} + ε := by
+  have hα := H.hα
+  have hq := H.hq
+  set c := q ^ (-α) with hc
+  have hc0 : 0 < c := Real.rpow_pos_of_pos hq _
+  set b := a / c
+  have hb0 : 0 < b := div_pos ha hc0
+  obtain ⟨ρ, hρ0, hρ1, hρθ⟩ := exists_rpow_gt hα (show t / b < 1 by rw [div_lt_one hb0]; exact htb)
+  set ρ' := (1 + ρ) / 2
+  have hρ' : ρ < ρ' := by simp only [ρ']; linarith
+  have hρ'1 : ρ' < 1 := by simp only [ρ']; linarith
+  have hqρ' : 0 < q * ρ' := by positivity
+  set nU : ℕ → ℕ := fun m => ⌈(m : ℝ) / (q * ρ')⌉₊
+  have hf1 : Tendsto nU atTop atTop := by
+    exact tendsto_nat_ceil_atTop.comp ((tendsto_natCast_atTop_atTop).atTop_div_const hqρ')
+  have hf2 : ∀ m : ℕ, (m : ℝ) ≤ q * ρ' * nU m := fun m => by
+    have := Nat.le_ceil ((m : ℝ) / (q * ρ'))
+    rw [div_le_iff₀ hqρ'] at this
+    linarith
+  have hf3 : ∀ᶠ m : ℕ in atTop, q * ρ * nU m ≤ m := by
+    have hK : 0 < 1 - ρ / ρ' := by rw [sub_pos, div_lt_one (by linarith)]; exact hρ'
+    filter_upwards [eventually_ge_atTop ⌈q * ρ / (1 - ρ / ρ')⌉₊] with m hm
+    have h1 := Nat.ceil_lt_add_one (show 0 ≤ (m : ℝ) / (q * ρ') by positivity)
+    have h2 : q * ρ / (1 - ρ / ρ') ≤ m := (Nat.le_ceil _).trans (by exact_mod_cast hm)
+    rw [div_le_iff₀ hK] at h2
+    have h3 : q * ρ * (nU m : ℝ) < q * ρ * ((m : ℝ) / (q * ρ') + 1) :=
+      mul_lt_mul_of_pos_left h1 (by positivity)
+    have h4 : q * ρ * ((m : ℝ) / (q * ρ') + 1) = ρ / ρ' * m + q * ρ := by
+      field_simp
+    nlinarith
+  -- the event `N(nU m) ≥ m`
+  set E : ℕ → Set Ω := fun m => {ω | m ≤ N (nU m) ω}
+  have hEm : ∀ m, MeasurableSet (E m) := fun m =>
+    measurableSet_le measurable_const (H.hNm (nU m))
+  have hEae : ∀ᵐ ω ∂P, ∀ᶠ m in atTop, ω ∈ E m := by
+    filter_upwards [H.hN] with ω hω
+    have := (hω.comp hf1).eventually (lt_mem_nhds (show q * ρ' < q by nlinarith))
+    filter_upwards [this, hf1.eventually (eventually_ge_atTop 1)] with m hm hm1
+    simp only [Function.comp_apply] at hm
+    have hn0 : (0 : ℝ) < nU m := by exact_mod_cast hm1
+    rw [lt_div_iff₀ hn0] at hm
+    simp only [E, mem_setOf_eq]
+    have := hf2 m
+    exact_mod_cast (show (m : ℝ) ≤ N (nU m) ω by linarith)
+  have hEc := prob_tendsto_zero_of_ae (P := P) hEm hEae
+  have hconv := (H.conv t hna).comp hf1
+  have hsum := hconv.add hEc
+  rw [add_zero] at hsum
+  filter_upwards [hf3, eventually_ge_atTop 1, hsum.eventually (gt_mem_nhds
+    (show P.real {ω | t < X ω} < P.real {ω | t < X ω} + ε by linarith)),
+    hf1.eventually (eventually_ge_atTop 1)] with m hm3 hm1 hlt hn1
+  refine lt_of_le_of_lt ?_ hlt
+  have hm0 : (0 : ℝ) < m := by exact_mod_cast hm1
+  have hn0 : (0 : ℝ) < nU m := by exact_mod_cast hn1
+  refine (measureReal_mono (fun ω hω => ?_)).trans (measureReal_union_le _ _)
+  simp only [mem_setOf_eq, mem_union, mem_compl_iff, E] at hω ⊢
+  by_cases hNm : m ≤ N (nU m) ω
+  · left
+    have hS := H.mono ω hNm
+    simp only at hS
+    rw [rpow_neg_mul_lt_iff hm0] at hω
+    rw [rpow_neg_mul_lt_iff hn0]
+    -- `t n^α < a m^α`
+    have hratio : (q * ρ) ^ α ≤ ((m : ℝ) / nU m) ^ α :=
+      Real.rpow_le_rpow (by positivity) (by rw [le_div_iff₀ hn0]; linarith) hα.le
+    rw [Real.div_rpow hm0.le hn0.le, Real.mul_rpow hq.le hρ0.le] at hratio
+    have hnα : 0 < (nU m : ℝ) ^ α := Real.rpow_pos_of_pos hn0 α
+    rw [le_div_iff₀ hnα] at hratio
+    have hcq : c * q ^ α = 1 := by
+      rw [hc, ← Real.rpow_add hq]; simp
+    have htb' : t < b * ρ ^ α := by
+      have := hρθ; rw [div_lt_iff₀ hb0] at this; linarith
+    have hbq : b = a * q ^ α := by
+      have : q ^ α = 1 / c := by rw [eq_div_iff hc0.ne']; linarith [hcq]
+      simp only [b]; rw [this]; ring
+    have key : t * (nU m : ℝ) ^ α < a * (m : ℝ) ^ α := by
+      calc t * (nU m : ℝ) ^ α < b * ρ ^ α * (nU m : ℝ) ^ α := by
+            exact mul_lt_mul_of_pos_right htb' hnα
+        _ = a * (q ^ α * ρ ^ α * (nU m : ℝ) ^ α) := by
+            rw [hbq]; ring
+        _ ≤ a * (m : ℝ) ^ α := mul_le_mul_of_nonneg_left hratio ha.le
+    linarith
+  · right; exact hNm
+
 end FK2
 end GMS
