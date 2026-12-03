@@ -62,5 +62,87 @@ lemma prob_tendsto_zero_of_ae {E : ℕ → Set Ω} (hE : ∀ n, MeasurableSet (E
   rw [integral_indicator (hE n).compl]
   simp [Measure.real]
 
+/-! ### Tail approximation of the limit -/
+
+/-- The tail `P(X > b)` is approximated from below by tails at non-atoms `t < b`. -/
+lemma tail_approx_below {X : Ω → ℝ} (hX : Measurable X) {b : ℝ} (hb : P {ω | X ω = b} = 0)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ t < b, P {ω | X ω = t} = 0 ∧ P.real {ω | t < X ω} < P.real {ω | b < X ω} + ε := by
+  set A : ℕ → Set Ω := fun k => {ω | b - 1 / ((k : ℝ) + 1) < X ω}
+  have hA : Antitone A := by
+    intro k l hkl ω hω
+    simp only [A, mem_setOf_eq] at hω ⊢
+    have : 1 / ((l : ℝ) + 1) ≤ 1 / ((k : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hkl 1)
+    linarith
+  have hInter : (⋂ k, A k) = {ω | b ≤ X ω} := by
+    ext ω
+    simp only [A, mem_iInter, mem_setOf_eq]
+    constructor
+    · intro h
+      by_contra hlt
+      push Not at hlt
+      obtain ⟨k, hk⟩ := exists_nat_one_div_lt (sub_pos.2 hlt)
+      have := h k
+      linarith
+    · intro h k
+      have : 0 < 1 / ((k : ℝ) + 1) := by positivity
+      linarith
+  have hAm : ∀ k, NullMeasurableSet (A k) P := fun k =>
+    (measurableSet_lt measurable_const hX).nullMeasurableSet
+  have hlim := tendsto_measure_iInter_atTop (μ := P) (s := A) hAm hA ⟨0, measure_ne_top P _⟩
+  rw [hInter] at hlim
+  have hle : P {ω | b ≤ X ω} = P {ω | b < X ω} := by
+    have : {ω | b ≤ X ω} = {ω | b < X ω} ∪ {ω | X ω = b} := by
+      ext ω; simp only [mem_setOf_eq, mem_union]; constructor
+      · intro h; rcases eq_or_lt_of_le h with e | e
+        · exact Or.inr e.symm
+        · exact Or.inl e
+      · rintro (h | h); exacts [h.le, h.ge]
+    rw [this]
+    refine le_antisymm ((measure_union_le _ _).trans (by rw [hb, add_zero])) (measure_mono subset_union_left)
+  rw [hle] at hlim
+  have hlimR : Tendsto (fun k => P.real (A k)) atTop (𝓝 (P.real {ω | b < X ω})) :=
+    (ENNReal.tendsto_toReal (measure_ne_top P _)).comp hlim
+  obtain ⟨k, hk⟩ := (hlimR.eventually (gt_mem_nhds (show P.real {ω | b < X ω} <
+    P.real {ω | b < X ω} + ε by linarith))).exists
+  obtain ⟨t, ht, hna⟩ := exists_nonatom (P := P) hX (show b - 1 / ((k : ℝ) + 1) < b by
+    have : 0 < 1 / ((k : ℝ) + 1) := by positivity
+    linarith)
+  refine ⟨t, ht.2, hna, lt_of_le_of_lt ?_ hk⟩
+  exact measureReal_mono (fun ω hω => by simp only [A, mem_setOf_eq] at hω ⊢; linarith [ht.1])
+
+/-- The tail `P(X > b)` is approximated from above by tails at non-atoms `t > b`. -/
+lemma tail_approx_above {X : Ω → ℝ} (hX : Measurable X) (b : ℝ) {ε : ℝ} (hε : 0 < ε) :
+    ∃ t > b, P {ω | X ω = t} = 0 ∧ P.real {ω | b < X ω} - ε < P.real {ω | t < X ω} := by
+  set B : ℕ → Set Ω := fun k => {ω | b + 1 / ((k : ℝ) + 1) < X ω}
+  have hB : Monotone B := by
+    intro k l hkl ω hω
+    simp only [B, mem_setOf_eq] at hω ⊢
+    have : 1 / ((l : ℝ) + 1) ≤ 1 / ((k : ℝ) + 1) :=
+      one_div_le_one_div_of_le (by positivity) (by exact_mod_cast Nat.add_le_add_right hkl 1)
+    linarith
+  have hUnion : (⋃ k, B k) = {ω | b < X ω} := by
+    ext ω
+    simp only [B, mem_iUnion, mem_setOf_eq]
+    constructor
+    · rintro ⟨k, hk⟩
+      have : 0 < 1 / ((k : ℝ) + 1) := by positivity
+      linarith
+    · intro h
+      obtain ⟨k, hk⟩ := exists_nat_one_div_lt (sub_pos.2 h)
+      exact ⟨k, by linarith⟩
+  have hlim := tendsto_measure_iUnion_atTop (μ := P) (s := B) hB
+  rw [hUnion] at hlim
+  have hlimR : Tendsto (fun k => P.real (B k)) atTop (𝓝 (P.real {ω | b < X ω})) :=
+    (ENNReal.tendsto_toReal (measure_ne_top P _)).comp hlim
+  obtain ⟨k, hk⟩ := (hlimR.eventually (lt_mem_nhds (show P.real {ω | b < X ω} - ε <
+    P.real {ω | b < X ω} by linarith))).exists
+  obtain ⟨t, ht, hna⟩ := exists_nonatom (P := P) hX (show b < b + 1 / ((k : ℝ) + 1) by
+    have : 0 < 1 / ((k : ℝ) + 1) := by positivity
+    linarith)
+  refine ⟨t, ht.1, hna, lt_of_lt_of_le hk ?_⟩
+  exact measureReal_mono (fun ω hω => by simp only [B, mem_setOf_eq] at hω ⊢; linarith [ht.2])
+
 end FK2
 end GMS
