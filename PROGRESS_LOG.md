@@ -45,3 +45,9 @@ Standing rules, carried over from GMS:
 
 ## Log
 - 2026-12-03: project set up (`GMSFK2`, depending on `GMSConeTimes` by local path).
+- 2026-12-03: **Lemma `prop-subsequence-law`** (`SubseqLaw.lean`, `subsequence_law`), standard
+  axioms only.
+  - Convergence in law is stated through tails at continuity points (`TailConv`).
+  - FAITHFULNESS: the paper assumes iid `ξⱼ`. The proof uses only that the partial sums are
+    nonnegative and monotone in `m`, so those are the hypotheses. `N_n` is required to be
+    measurable, with `N_n / n → q` a.s.
