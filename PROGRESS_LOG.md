@@ -72,3 +72,29 @@ Standing rules, carried over from GMS:
     `X(−J_m^H,−1)` has no `F`. With GMS's sign convention (`D(−n) = −d(X(−n,−1))`),
     `m^{−1}L_m^H → −V(−τ)`, with `τ = inf{t : U(−t) = −1}`. The paper writes `V(−τ)`, a sign slip
     (its own proof writes `L_m^H` with `−d`).
+- 2026-12-05: **Lemma `prop-J^H-law`, eq. `(eqn-J^H-law)`** (`HitConv.lean`, `JHNoF.lean`, `JHLaw.lean`).
+  - `cF_JH_window`: `X(−J_m^H,−1)` has no `F`. `LH_eq_RW`: `L_m^H = RW_C(J_m^H)`.
+  - `hitT_tendsto`, `val_at_hitT` (deterministic): discrete first-passage times converge when the
+    limit path crosses the level immediately.
+  - `unifApprox_RW`: on the GMS coupling, `m^{−1}RW_b(k) ≈ −Z_b(−k/m²)` uniformly on `k ≤ T m²`.
+  - `JH_law_ae` (a.s. on any `Coupling p`) and `JH_law` (in law: `E f(m^{−2}J, m^{−1}L) →
+    E f(τ, −V(−τ))` for bounded continuous `f`).
+  - New premise `Imported.LevelCross`: a.s. `−U(−t)` hits `1` at some `τ > 0`, stays below before
+    `τ`, and exceeds `1` in every right neighbourhood of `τ`. This is a standard Brownian fact
+    (recurrence, strong Markov, Blumenthal 0–1).
+  - SIGN: the limit is `(τ, −V(−τ))`; the paper's `V(−τ)` is a sign slip (see `JHLaw.lean`).
+- 2026-12-05: **Regeneration and iid structure** (`Regen.lean`, `JLConv.lean`, `JHFinite.lean`).
+  - `JH_succ_iff`, `LH_succ`: at `J = J_m^H` the walk restarts on `θ^{−J}X`.
+  - `qJL_succ`: `P(J_{m+1}=K, L_{m+1}=L) = ∑_{j<K} ∑_{l'} P(J_m=j, L_m=l') P(J_1=K−j, L_1=L−l')`.
+    So the law of `(J_m^H, L_m^H)` is the `m`-th convolution power of that of `(J_1^H, L_1^H)`.
+    Proved from independence of disjoint blocks (`indep_inter`) and shift invariance.
+  - `mu_HJ_pow`: `P(J_m^H < ∞) = P(J_1^H < ∞)^m`. `mu_HJ_one`: `P(J_1^H < ∞) = 1`, derived from
+    `JH_law` and `τ > 0`, with no separate recurrence argument.
+- FINDING (`prop-J^H-local`). `J_1^H + L_1^H` is always odd. Each non-`F` symbol changes
+  `RW_H + RW_C` by `±1`, and `RW_H(J) = 1`. So `(J_m^H, L_m^H)` is supported on
+  `{k + l ≡ m (mod 2)}`, a coset of an index-2 lattice. The paper's
+  `sup_{(k,l)} |m³P((J_m,L_m)=(k,l)) − g(k/m², l/m)| → 0` is false as written: the probability is 0
+  off the coset, while `g` is bounded below there. The correct statement, from the periodic form of
+  Doney's local limit theorem, is `sup |m³P(…) − 2·1{k+l≡m} g(k/m², l/m)| → 0`. It is formalized in
+  that form. Downstream uses only need upper bounds and constant factors, so the error is harmless
+  there.
