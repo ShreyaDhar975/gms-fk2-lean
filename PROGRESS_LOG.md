@@ -208,3 +208,13 @@ Standing rules, carried over from GMS:
   Deterministic: `JT_iff` (via `NH_succ`, prepending with `stepLeft`), `noZero_iff`
   (X(1,i) has a hamburger ∀ i ≤ n ⟺ X_1 = H and X(2,n) has no H/F orders), translation by
   `shiftBy (−(n+1))`. Standard axioms.
+
+## IIDSum / IIDBounds / JHSup — `prop-J^H-sup` (big, small)
+- `IIDSum`: iid model `iidP ν = infinitePi (pmfMeasure ν)`; `law_Ssum`: `P(S_m = z) = convPow ν m z`.
+- `IIDBounds`: `iid_big` (truncate at N, Markov, `∑ k^{-1/2} ≤ 2√N`) and `iid_small` (Chernoff with
+  `E e^{-λξ} ≤ 1 - (1-e^{-1})P(ξ ≥ 1/λ)`, `√λ = m b/(2T)`).
+- `JHSup`: `mu_JHLH_iid` transfers events of `(J_m,L_m)` to the iid model; tail inputs from `JH_tail`.
+  `JH_sup_big`: `P(J_m ≥ R) ≤ C m R^{-1/2}`. `JH_sup_small`: `P(J_m ≤ T) ≤ exp(-a m²/T)`.
+- Paper notes: (i) `eqn-J^H-sup-small` as printed (`P(J_m ≤ R^{-1}) ≤ e^{-aRm²}`) is consistent with
+  our form at `T = R^{-1}`; the proof text has typos (`J_m ≤ R`). (ii) `a` depends on `p` (via the
+  lower-tail constant of `J_1`), not universal as claimed. Route avoids stable couplings entirely.
