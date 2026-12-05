@@ -111,3 +111,14 @@ Standing rules, carried over from GMS:
     (Gnedenko–Kolmogorov). It is stated for iid sums via `convPow`.
   - Computed: the marginal of `−V(−τ)` is Cauchy, `A/(a₁ + a₂(v−c)²)`. So the paper's `a₁, a₂` are
     equal. The marginal of `τ` is `Kτ t^{−3/2} e^{−a₁/t}`.
+- 2026-12-05: **Lemma `prop-g-form`** (`GForm.lean`). `gJL` has the stated form, with the paper's
+  `a₃ = c` once the sign convention is fixed. It is bounded (`gJL_le_bound`: `≤ 2A/a₁²`) and
+  continuous (`continuous_gJL`).
+- 2026-12-05: **Proposition `prop-J^H-local`, corrected** (`JHLocal.lean`, `JH_local`).
+  `sup_{k,l} |m³P(J_m=k, L_m=l) − 2·1{k+l+m even} g(k/m², l/m)| → 0`.
+  - New premise `Imported.DoneyLLT`: Doney's lattice local limit theorem, for summands with
+    minimal lattice `{a ≡ b mod 2}` (index 2) and support in the odd coset.
+  - Its hypotheses are verified: parity (`qJL_parity`), and the support points `(1,0)`, `(2,1)`,
+    `(2,−1)` of `(J_1^H, L_1^H)`, each with positive probability (`nuJL_pos_*`, explicit
+    two-letter words). Convergence in law with density `gJL` comes from `JH_law` and
+    `Imported.HitJointLaw`.
