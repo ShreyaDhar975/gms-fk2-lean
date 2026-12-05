@@ -218,3 +218,13 @@ Standing rules, carried over from GMS:
 - Paper notes: (i) `eqn-J^H-sup-small` as printed (`P(J_m ≤ R^{-1}) ≤ e^{-aRm²}`) is consistent with
   our form at `T = R^{-1}`; the proof text has typos (`J_m ≤ R`). (ii) `a` depends on `p` (via the
   lower-tail constant of `J_1`), not universal as claimed. Route avoids stable couplings entirely.
+
+## LBounds / LHSup — `prop-J^H-sup` (length) — DONE, no new premises
+- Paper's proof is flawed: it uses `m^{-1} S̃_m =d Ỹ` for a *skewed* 1-stable `Ỹ` with zero
+  centering, but skewed 1-stable laws are not strictly stable (there is a `m log m` drift term).
+- Replacement (`LBounds`): (1) `μtr_bdd`: the truncated means `E[ξ; |ξ| ≤ K]` are bounded uniformly in
+  `K`, via tightness of `S_m/m`, truncation at `K m` and Chebyshev (a good event of positive
+  probability pins `m μ_{Km}`), then interpolation in `K`. (2) `iid_length`: truncation at `R` plus
+  Chebyshev with `E[ξ²;|ξ|≤R] ≤ 2C₁R`.
+- `LHSup`: tails from `LH_tail`; tightness from `conv_marginal` with a continuous cutoff `clip`.
+  `LH_sup`: `P(|L_m^H| ≥ R) ≤ C m / R`.
