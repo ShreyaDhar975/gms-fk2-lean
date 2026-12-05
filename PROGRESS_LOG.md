@@ -51,3 +51,24 @@ Standing rules, carried over from GMS:
   - FAITHFULNESS: the paper assumes iid `ξⱼ`. The proof uses only that the partial sums are
     nonnegative and monotone in `m`, so those are the hypotheses. `N_n` is required to be
     measurable, with `N_n / n → q` a.s.
+- 2026-12-05: resumed after closing every GMS gap (the user: "formalize everything"). Plan for
+  Lemma `prop-J^H-law`:
+  1. Deterministic. `N_H(X(−j,−1))` is the running maximum of the reversed `d`-walk
+     (Lindley on the `Y`-window, `cB_window_Y`). So `J_m^H` is the hitting time of level `m` by
+     that walk, and `L_m^H = d^*`-value at that time (no `F` in `X(−J_m^H,−1)`).
+  2. Convergence in law `(m^{−2}J_m^H, m^{−1}L_m^H) → (τ, V(−τ))`. Use the GMS Skorokhod coupling
+     (`Coupling p`, `ConeLimit13.lean`) and continuity of the hitting time at paths that cross
+     the level immediately. That crossing property of `U` becomes an `Imported.*` premise
+     (a.s. fact for Brownian motion), unless an existing GMS import already gives it.
+  3. Tails `(eqn-J^H-tail)`, `(eqn-d-J^H-tail)`: "elementary theory of stable laws" (normal
+     domain of attraction ⇒ tail asymptotics). This becomes an `Imported.*` premise stated for
+     iid nonnegative/real summands.
+  Then `prop-J^H-local` from Doney's bivariate local limit theorem (`Imported.DoneyLLT`).
+- 2026-12-05: `JHWalk.lean`, step 1 of the `prop-J^H-law` plan, deterministic, standard axioms.
+  - `RW X b k = d_b(−1) − d_b(−1−k)` is the walk read backward. `N_H(X(−j,−1))` is its running
+    maximum (`RW_le_cB`, `cB_le_of_RW`, Lindley).
+  - `JH_eq_hit`: for `m ≥ 1`, `J_m^H` is the first hitting time of `m` by `RW X .H`.
+  - Note for step 2: `L_m^H = d^*(X(−J_m^H,−1)) = RW X .C (J_m^H)` once
+    `X(−J_m^H,−1)` has no `F`. With GMS's sign convention (`D(−n) = −d(X(−n,−1))`),
+    `m^{−1}L_m^H → −V(−τ)`, with `τ = inf{t : U(−t) = −1}`. The paper writes `V(−τ)`, a sign slip
+    (its own proof writes `L_m^H` with `−d`).
