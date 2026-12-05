@@ -144,3 +144,9 @@ Standing rules, carried over from GMS:
   - `prop-J^H-time`: `{n = J_m^H for some m}` equals
     `{X(−n+1,−1)` has no H- or F-orders, `X_{−n} = H}`. By translation and reversal this has the
     probability of `{It_1 > n}`.
+- 2026-12-05: `ItRenew.lean`, step 1 of the `prop-I^H-law` plan, deterministic.
+  - Defines `NHf` and `It`, with a guard so that `It X (m+1) = 0` once some `It X m` fails.
+  - Proves `NHf_shift` (renewal), `It_succ_eq_iff`, `It_succ_spec`, and `It_succ_iff`:
+    `It(m+1) = It m + k ↔ It(θ^{It m}X) 1 = k`.
+  - Next: the measure part, copying `JLConv.lean`. `{It_m = j ≥ 1}` depends on `Icc 1 j`, and the
+    shifted event on `Icc (j+1) (j+a)`. Then `P(It_{m+1}=K) = ∑_{j<K} P(It_m=j)P(It_1=K−j)`.
