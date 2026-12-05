@@ -122,3 +122,25 @@ Standing rules, carried over from GMS:
     `(2,−1)` of `(J_1^H, L_1^H)`, each with positive probability (`nuJL_pos_*`, explicit
     two-letter words). Convergence in law with density `gJL` comes from `JH_law` and
     `Imported.HitJointLaw`.
+- 2026-12-05: plan for **Lemma `prop-I^H-law`**, then `prop-J^H-time`.
+  - Definitions:
+    - `NHf X i = N_H(X(1,i))`;
+    - `It X m`: the `m`-th smallest `i ≥ 1` with `NHf X i = 0`;
+    - `IH X m`: the least `i` with `N_{H-order}(X(1,i)) ≥ m`.
+  1. Forward renewal (like `Regen.lean`). Burgers of the right factor survive concatenation,
+     so `N_H(X(1, I+j)) = N_H(X(I+1, I+j))` when `N_H(X(1,I)) = 0`. So the increments of `It`
+     are iid via `shiftBy`, and `It` laws are convolution powers (reuse `convPow` with second
+     coordinate 0).
+  2. `E_m = {X_{It_{m−1}+1} = H-order}` are iid Bernoulli((1−p)/4) (strong Markov at `It`).
+     `N_m/m → (1−p)/4` a.s. by Mathlib's `strong_law_ae`. Also `It_{N_m} = IH_m`.
+  3. `m^{−2} IH_m → τ_f` in probability on the coupling, using `(eqn-I^H-count)`.
+     - `τ_f = inf{t : U(t) = −1}` is the forward analogue: apply `LevelCross`/`HitJointLaw` to
+       `B` with the pairs `(B⁰,B¹)` and `(B²,B³)` swapped.
+     - The F-correction uses the GMS few-`F` estimate (GMS Lemma 3.7; look for `few_F_*` in
+       `gms-cone-times-lean`).
+  4. `subsequence_law` gives `m^{−2} It_m → (4/(1−p))² τ_f`.
+  5. The tail `(eqn-I^H-tail)` follows from `Imported.NormalAttraction`, with
+     `Q = law((4/(1−p))² τ_f)` and the tail computed from `Marginals.lean` by scaling.
+  - `prop-J^H-time`: `{n = J_m^H for some m}` equals
+    `{X(−n+1,−1)` has no H- or F-orders, `X_{−n} = H}`. By translation and reversal this has the
+    probability of `{It_1 > n}`.
