@@ -24,3 +24,4 @@ import GMSFK2.IHProb
 import GMSFK2.IHConv
 import GMSFK2.IHLaw
 import GMSFK2.IHTail
+import GMSFK2.JTime

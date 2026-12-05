@@ -204,3 +204,7 @@ Standing rules, carried over from GMS:
   `√n·P(Ĩ_1^H > n) → b₀ = ((1−p)/4)·2K_τ > 0`. The law of `τ_f` is the first marginal of
   `HitJointLaw` for `Bs B` (`QI_apply`); AE-measurability of `JLlimit (Bs B)` follows because
   Mathlib maps a non-AE-measurable function to a Dirac mass, and `muG` has no atoms.
+- 2026-12-05: `JTime.lean`: **`prop-J^H-time` done** (`JH_time`): `√n·P(∃m, J_m^H = n) → b₁ = b₀`.
+  Deterministic: `JT_iff` (via `NH_succ`, prepending with `stepLeft`), `noZero_iff`
+  (X(1,i) has a hamburger ∀ i ≤ n ⟺ X_1 = H and X(2,n) has no H/F orders), translation by
+  `shiftBy (−(n+1))`. Standard axioms.
