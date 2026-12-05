@@ -155,3 +155,17 @@ Standing rules, carried over from GMS:
   - Next, step 2: the events `E_m` and `N_m/m → (1−p)/4`.
   - Then step 3: `m^{−2} IH_m → τ_f` on the coupling, with the F-correction from GMS
     `few_F_of_shimura`.
+- FINDING (`prop-I^H-law`): the constant `(4/(1−p))²` in `(eqn-I^H-law)` is inverted.
+  - An H order is added to `X(1,·)` exactly at renewal times `Ĩ_k` with `X_{Ĩ_k} = H-order`,
+    which is the event `E_k = {X_{Ĩ_{k−1}+1} = H-order}`. These events are iid with probability
+    `q = (1−p)/4`.
+  - So `I_n^H = Ĩ_{T_n}`, where `T_n` is the index of the `n`-th success, and `T_n/n → 1/q`. The
+    paper writes `Ĩ_{N_m} = I_m^H` with `N_m = #{k ≤ m : E_k}`. That cannot hold, since
+    `Ĩ_{N_m} ≤ Ĩ_m ≤ I_m^H`, and equality fails in general.
+  - `prop-subsequence-law` with `N = T` therefore gives `m^{−2} Ĩ_m → q² τ = ((1−p)/4)² τ`.
+  - Only the value of `b₀` changes. `(eqn-I^H-tail)` and `prop-J^H-time` are unaffected, since
+    they use only `b₀ > 0`. The statement is formalized with `((1−p)/4)²`.
+- Route note for step 3: use `Y`, not `X`. `cB_window_Y` says burger counts of `X(1,i)` and
+  `reduce Y(1,i)` agree. That gives `N_H(X(1,i)) = d_H(i) − min_{j≤i} d_H(j)` (forward Lindley).
+  `I_n^H` counts H orders of `X(1,i)`, which differ from `Y`'s by at most `N_F(X(1,i))`. This is
+  the paper's `(eqn-I^H-count)`, where GMS `few_F_of_shimura` makes the difference negligible.
