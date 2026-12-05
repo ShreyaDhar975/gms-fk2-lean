@@ -169,3 +169,9 @@ Standing rules, carried over from GMS:
   `reduce Y(1,i)` agree. That gives `N_H(X(1,i)) = d_H(i) − min_{j≤i} d_H(j)` (forward Lindley).
   `I_n^H` counts H orders of `X(1,i)`, which differ from `Y`'s by at most `N_F(X(1,i))`. This is
   the paper's `(eqn-I^H-count)`, where GMS `few_F_of_shimura` makes the difference negligible.
+- 2026-12-05: `ItWalk.lean`. `NHf_zero_of_min` (forward Lindley), `first_hit_renewal`, and
+  `It_le_of_hit`: `Ĩ_m^H ≤ H_{−m}`, the first time the forward `d_H` reaches `−m`.
+  - Next: the forward coupling.
+    - `crd b (Zfull (m²) X (k/m²)) = dB X b k / m` (`Zfull_lattice`).
+    - Forward `LevelCross`: apply it to `B` with indices `0↔2, 1↔3` swapped.
+    - Then `P(H_{−m} ≤ T m²) → P(τ_f ≤ T)`, which gives `P(Ĩ_1 < ∞) = 1` as in `mu_HJ_one`.

@@ -17,3 +17,4 @@ import GMSFK2.GForm
 import GMSFK2.JHLocal
 import GMSFK2.ItRenew
 import GMSFK2.ItConv
+import GMSFK2.ItWalk
