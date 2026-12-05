@@ -199,3 +199,8 @@ Standing rules, carried over from GMS:
     constant, see FINDING above).
   - Next: weak (bounded-continuous) form via Mathlib π-system criterion, then
     `(eqn-I^H-tail)` via `NormalAttraction`, then `prop-J^H-time`.
+- 2026-12-05: `IHTail.lean`: **`prop-I^H-law` complete.** `tendsto_integral_of_tail` (tails at
+  non-atoms ⇒ weak convergence, via Mathlib's π-system criterion), `IH_weak`, and `IH_tail`:
+  `√n·P(Ĩ_1^H > n) → b₀ = ((1−p)/4)·2K_τ > 0`. The law of `τ_f` is the first marginal of
+  `HitJointLaw` for `Bs B` (`QI_apply`); AE-measurability of `JLlimit (Bs B)` follows because
+  Mathlib maps a non-AE-measurable function to a Dirac mass, and `muG` has no atoms.
