@@ -22,3 +22,4 @@ import GMSFK2.ItFinite
 import GMSFK2.IHCount
 import GMSFK2.IHProb
 import GMSFK2.IHConv
+import GMSFK2.IHLaw

@@ -188,3 +188,14 @@ Standing rules, carried over from GMS:
     `few_F_of_shimura` with `k = 2`); `subsequence_law` on `Seq × C.Ω`; TailConv ⇒ weak
     convergence via Mathlib `IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem`
     (π-system of `Ioc a b` with non-atom endpoints); tail via `NormalAttraction`.
+- 2026-12-05: `IHProb.lean`, `IHConv.lean`, `IHLaw.lean`: **`prop-I^H-law` (eqn-I^H-law) done**
+  (`IH_law`, standard axioms; premises LevelCross, Shimura43, Shimura2 and a coupling).
+  - `IHProb`: strong Markov at `Ĩ_k` (`mu_inter_Exi`), ξ pairwise independent, identically
+    distributed, SLLN (`strong_law_ae_real`), `T_n/n → 4/(1−p)` (`ae_Tn_tendsto`).
+  - `IHConv`: `ae_fewF` (Borel–Cantelli on `few_F_of_shimura` with `k = 2`, `ν` between
+    `coneMu'` and `1/2`), `ae_IH_tendsto`: `n^{−2} I_n^H → τ_f` **a.s.** on the coupling (the paper
+    only claims in probability).
+  - `IHLaw`: `tailConv_of_ae`, `subsequence_law` on `Seq × Ω_C`; limit `((1−p)/4)² τ_f` (corrected
+    constant, see FINDING above).
+  - Next: weak (bounded-continuous) form via Mathlib π-system criterion, then
+    `(eqn-I^H-tail)` via `NormalAttraction`, then `prop-J^H-time`.
