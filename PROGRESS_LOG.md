@@ -228,3 +228,13 @@ Standing rules, carried over from GMS:
   Chebyshev with `E[ξ²;|ξ|≤R] ≤ 2C₁R`.
 - `LHSup`: tails from `LH_tail`; tightness from `conv_marginal` with a continuous cutoff `clip`.
   `LH_sup`: `P(|L_m^H| ≥ R) ≤ C m / R`.
+
+## IIDSplit / JHLong — `prop-J^H-long-exact`, pointwise bound (`eqn-J^H-long-exact`) — DONE
+- `IIDSplit`: block sums `Fsum s` have law `convPow ν |s|` (`law_Fsum`); disjoint blocks are
+  independent; `split_le`: `P(Σ_s+Σ_t = z, Σ_s ∈ A) ≤ P(Σ_s ∈ A)·sup convPow |t|`.
+- `conv_upper` (`eqn-J^H-upper-basic`): `P((J_j,L_j)=w) ≤ C₀ (j+1)^{-3}` from `JH_local` (ε = 1)
+  and `gJL_le_bound`.
+- `JH_long_exact`: all four bounds `m^{-3}`, `k^{-1/2}m^{-2}`, `|l|^{-1}m^{-2}`, `e^{-a₀m²/k}m^{-3}`.
+  Premises: SheffieldCoupling, LevelCross, HitJointLaw, NormalAttraction, DoneyLLT.
+  Note: `a₀` depends on `p` (as in `JH_sup_small`). Case `m = 1` is handled separately (`⌊m/2⌋ = 0`).
+- Not yet: `eqn-J^H-long-exact-sup` (needs `|X(-j,-1)|` sup bound, [shef-burger, Lemma 3.13]).
