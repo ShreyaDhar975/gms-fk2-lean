@@ -98,3 +98,16 @@ Standing rules, carried over from GMS:
   Doney's local limit theorem, is `sup |m³P(…) − 2·1{k+l≡m} g(k/m², l/m)| → 0`. It is formalized in
   that form. Downstream uses only need upper bounds and constant factors, so the error is harmless
   there.
+- 2026-12-05: **Lemma `prop-J^H-law` complete** (`ConvPow.lean`, `TailImports.lean`,
+  `TailAnalysis.lean`, `Marginals.lean`, `JHTails.lean`), standard axioms only.
+  - `JH_tail`: `n^{1/2} P(J_1^H > n) → a₀ = 2A√(π/a₂) > 0`.
+  - `LH_tail`: `n P(L_1^H > n) → A/a₂` and `n P(L_1^H ≤ −n) → A/a₂`.
+  - New premise `Imported.HitJointLaw`: the joint law of `(τ, −V(−τ))` has density
+    `gJL(t,v) = A t^{−2} exp(−(a₁ + a₂(v − c)²)/t)`. The constants are explicit from
+    `α = 1 − 2p`: `σ² = (1+α)/4`, `σ̃² = α/(1+α)`, `c = (1−α)/(1+α)`.
+    This comes from the reflection principle and Gaussian conditioning. It is the content the
+    paper's `prop-g-form` proof uses.
+  - New premise `Imported.NormalAttraction`: the summand tails in the normal domain of attraction
+    (Gnedenko–Kolmogorov). It is stated for iid sums via `convPow`.
+  - Computed: the marginal of `−V(−τ)` is Cauchy, `A/(a₁ + a₂(v−c)²)`. So the paper's `a₁, a₂` are
+    equal. The marginal of `τ` is `Kτ t^{−3/2} e^{−a₁/t}`.
