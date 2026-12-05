@@ -18,3 +18,5 @@ import GMSFK2.JHLocal
 import GMSFK2.ItRenew
 import GMSFK2.ItConv
 import GMSFK2.ItWalk
+import GMSFK2.ItFinite
+import GMSFK2.IHCount

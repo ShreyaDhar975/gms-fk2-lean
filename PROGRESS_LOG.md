@@ -175,3 +175,16 @@ Standing rules, carried over from GMS:
     - `crd b (Zfull (m²) X (k/m²)) = dB X b k / m` (`Zfull_lattice`).
     - Forward `LevelCross`: apply it to `B` with indices `0↔2, 1↔3` swapped.
     - Then `P(H_{−m} ≤ T m²) → P(τ_f ≤ T)`, which gives `P(Ĩ_1 < ∞) = 1` as in `mu_HJ_one`.
+- 2026-12-05: `ItFinite.lean`. `mu_HI_pow` (`P(Ĩ_m<∞) = ρ^m`), forward coupling
+  (`unifApprox_fwd`, `fwd_cross` = `Imported.LevelCross` for the reflected family `Bs B` via
+  `AO.ae_ZB_Bs`), `ae_eventually_HI`, and `mu_HI_one`/`mu_HI_all`: `Ĩ_m^H < ∞` a.s. Axioms standard.
+- 2026-12-05: `IHCount.lean` (deterministic). `NOH_succ`: the H-order count of `X(1,i)` grows
+  exactly when `X(1,i)` has no hamburger and `X_{i+1}` is an H-order. Hence
+  `NOH(Ĩ_k) = ∑_{j<k} ξ_j` with `ξ_j = 1{X_{Ĩ_j+1} = H-order}` and `I_n^H = Ĩ_{T_n}` (`It_Tn`),
+  `T_n` = index of the `n`-th success. Sandwich with the `Y`-walk: `NOH_lt_of_walk`,
+  `NOH_ge_of_walk` (`NOH ≥ −d_H − N_F`).
+  - Next: ξ iid Bernoulli((1−p)/4) (strong Markov at `Ĩ_k`) + SLLN ⇒ `T_n/n → 4/(1−p)`;
+    `I_n^H/n² → τ_f` a.s. on the coupling (lower: `NOH_lt_of_walk`; upper: Borel–Cantelli on
+    `few_F_of_shimura` with `k = 2`); `subsequence_law` on `Seq × C.Ω`; TailConv ⇒ weak
+    convergence via Mathlib `IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem`
+    (π-system of `Ioc a b` with non-atom endpoints); tail via `NormalAttraction`.
