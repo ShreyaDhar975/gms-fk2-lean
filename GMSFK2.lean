@@ -20,3 +20,5 @@ import GMSFK2.ItConv
 import GMSFK2.ItWalk
 import GMSFK2.ItFinite
 import GMSFK2.IHCount
+import GMSFK2.IHProb
+import GMSFK2.IHConv
