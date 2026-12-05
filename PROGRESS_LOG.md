@@ -150,3 +150,8 @@ Standing rules, carried over from GMS:
     `It(m+1) = It m + k ↔ It(θ^{It m}X) 1 = k`.
   - Next: the measure part, copying `JLConv.lean`. `{It_m = j ≥ 1}` depends on `Icc 1 j`, and the
     shifted event on `Icc (j+1) (j+a)`. Then `P(It_{m+1}=K) = ∑_{j<K} P(It_m=j)P(It_1=K−j)`.
+- 2026-12-05: `ItConv.lean`. `qI_succ` gives `P(Ĩ_{m+1}=K) = ∑_{1≤j<K} P(Ĩ_m=j)P(Ĩ_1=K−j)`, and
+  `qI_eq_convPow` writes the law of `(Ĩ_m, 0)` as `convPow (nuI p) m`.
+  - Next, step 2: the events `E_m` and `N_m/m → (1−p)/4`.
+  - Then step 3: `m^{−2} IH_m → τ_f` on the coupling, with the F-correction from GMS
+    `few_F_of_shimura`.
