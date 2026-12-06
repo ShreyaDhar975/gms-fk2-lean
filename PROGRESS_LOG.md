@@ -253,3 +253,13 @@ Standing rules, carried over from GMS:
   `P(sup_{j≤k}|X(-j,-1)| ≤ A m, (J_m,L_m)=(k,l)) ≥ (1-q) P((J_m,L_m)=(k,l))`.
   Parity is needed: otherwise the conditioning event is null (the conditional statement is vacuous
   or undefined), and the local lower bound `≽ m^{-3}` used by the paper is false.
+
+## PLAN (next): `prop-J^H-time-reg`, `-time-lower`, `-corner-lower`
+- The paper's time-reg needs a J-only version of long-exact-sup, hence a **marginal** bound
+  `s(n) := sup_a P(J_n = a) ≤ K n^{-2}`. Joint bounds summed over `l` lose a log factor.
+  Elementary route (no new premise): `P(J_n=a) ≤ Σ_{|l|≤Mn} P(J=a,L=l) + P(J_n=a, |L_n|>Mn)`
+  ≤ `(2Mn+1)C₀/n³ + (s(⌊n/2⌋)+s(⌈n/2⌉))·C_L/(M n/2)·n`... i.e. `s(n) ≤ C M/n² + (C'/M)(s(n/2)+s(n-n/2))`;
+  take `C'/M ≤ 1/36` and use strong induction (`⌊n/2⌋ ≥ n/3`). Needs a set-valued variant of
+  `split_le`: `P(Σ_s+Σ_t ∈ Z, Σ_s ∈ A) ≤ P(Σ_s ∈ A)·sup_w P(Σ_t ∈ {v | w+v ∈ Z})`.
+- Then the J-only sup bound: `P(J_m = k, Hsup k R) ≤ C e^{-a m²/k}·e^{-aR/√k}·m^{-2}`, summed over `m`
+  using `JH_time` (`P(E_n) ≍ n^{-1/2}`).
