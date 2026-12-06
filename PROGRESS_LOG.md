@@ -277,3 +277,17 @@ Standing rules, carried over from GMS:
   `m ≤ C√n`, use a big-jump decomposition, or (cleaner) bound `P(E_n ∩ {sup > A√n})` through the
   reversed-word representation `E_n = θ^{-(n+1)}FT n` (`JT_eq_preimage`). Then use regeneration at
   the last time the reduced word length crosses... TBD. Possibly import as a premise if no clean route.
+
+## TimeReg — `prop-J^H-time-reg` — DONE (no new premise; paper's proof gap repaired)
+- `JH_time_reg`: ∀ q ∈ (0,1), ∃ A > 0, ∀ n ≥ 1,
+  `(1-q) P(E_n) ≤ P(E_n ∩ {∀ j ≤ n, |X(-j,-1)| ≤ A√n})`, with `E_n = ET n = {∃ m ≥ 1, J_m^H = n}`.
+  Extra premises: Shimura43, Shimura2 (only through `JH_time`'s `P(E_n) ≍ n^{-1/2}`).
+- Route (replaces the paper's flawed `e^{-aA√n/m}` claim):
+  * split by `m = N_H(X(-n,-1))` at `M = ⌊ε√n⌋`;
+  * `m > M`: `JH_sup_only`, `P(J_m = k, sup ≥ R) ≤ K' e^{-cR/√k} m^{-2}`. This is a J-only block split
+    (`mu_EJ_split`) with `wordlength_back` and `JH_marg`. Summing `m^{-2}` over `m > M` gives `2/(M+1)`
+    (`sum_Ioo_inv_sq_le`);
+  * `m ≤ M`: `small_m`. `E_{a+b}` forces `E_a` on the left block (`ET_subset_shift`, orders of a left
+    factor survive), and `N_H` is monotone, so `N_H(b) ≤ M` on the right block. The blocks are
+    independent: `P ≤ P(E_a)·P(J_{M+1} ≥ b+1) ≤ (CE/√a)(CJ(M+1)/√(b+1))`;
+  * small `n`: trivial, since `|X(-j,-1)| ≤ j ≤ n ≤ A√n` when `A ≥ N`.

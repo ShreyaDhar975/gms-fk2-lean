@@ -37,3 +37,4 @@ import GMSFK2.BlockSplit
 import GMSFK2.LongSup
 import GMSFK2.JHLocalReg
 import GMSFK2.JMarg
+import GMSFK2.TimeReg
