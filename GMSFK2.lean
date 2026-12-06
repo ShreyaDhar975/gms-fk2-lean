@@ -33,3 +33,4 @@ import GMSFK2.LHSup
 import GMSFK2.IIDSplit
 import GMSFK2.JHLong
 import GMSFK2.WordBack
+import GMSFK2.BlockSplit
