@@ -238,3 +238,11 @@ Standing rules, carried over from GMS:
   Premises: SheffieldCoupling, LevelCross, HitJointLaw, NormalAttraction, DoneyLLT.
   Note: `a₀` depends on `p` (as in `JH_sup_small`). Case `m = 1` is handled separately (`⌊m/2⌋ = 0`).
 - Not yet: `eqn-J^H-long-exact-sup` (needs `|X(-j,-1)|` sup bound, [shef-burger, Lemma 3.13]).
+
+## WordBack / BlockSplit / LongSup — `eqn-J^H-long-exact-sup` — DONE
+- `wordlength_back`: backward Sheffield Lemma 3.13 (`P(sup_{j≤n}|X(-j,-1)| > 2a√n) ≤ C₁e^{-C₂a}`) from
+  the proved `Sheffield.wordlength` via translation and `reverse_length` (GMSConeTimes).
+- `EJL_add_iff`: block regeneration `{J_{m+n}=K, L_{m+n}=L}` ↔ split at `J_m = j` + shifted block.
+- `mu_EJL_split`: measure bound with extra events on either block (independence of disjoint blocks).
+- `JH_long_exact_sup`: `P(J_m=k, L_m=l, sup_{j≤k}|X(-j,-1)| ≥ R) ≤ C e^{-a₁m²/k - a₁R/√k} m^{-3}`.
+  Constants depend on `p` (paper: "universal" `a₁`; again its `a₀` depends on `p`).
