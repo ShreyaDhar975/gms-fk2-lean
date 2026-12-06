@@ -246,3 +246,10 @@ Standing rules, carried over from GMS:
 - `mu_EJL_split`: measure bound with extra events on either block (independence of disjoint blocks).
 - `JH_long_exact_sup`: `P(J_m=k, L_m=l, sup_{j≤k}|X(-j,-1)| ≥ R) ≤ C e^{-a₁m²/k - a₁R/√k} m^{-3}`.
   Constants depend on `p` (paper: "universal" `a₁`; again its `a₀` depends on `p`).
+
+## JHLocalReg — `prop-J^H-local-reg` — DONE (corrected: parity restriction)
+- `gJL_lower`: explicit lower bound of `g` on `[1/C, C] × [-C, C]`.
+- `JH_local_reg`: for `m ≥ m₀`, `(k,l)` in the box with `k + l + m` even,
+  `P(sup_{j≤k}|X(-j,-1)| ≤ A m, (J_m,L_m)=(k,l)) ≥ (1-q) P((J_m,L_m)=(k,l))`.
+  Parity is needed: otherwise the conditioning event is null (the conditional statement is vacuous
+  or undefined), and the local lower bound `≽ m^{-3}` used by the paper is false.
