@@ -263,3 +263,6 @@ Standing rules, carried over from GMS:
   `split_le`: `P(Σ_s+Σ_t ∈ Z, Σ_s ∈ A) ≤ P(Σ_s ∈ A)·sup_w P(Σ_t ∈ {v | w+v ∈ Z})`.
 - Then the J-only sup bound: `P(J_m = k, Hsup k R) ≤ C e^{-a m²/k}·e^{-aR/√k}·m^{-2}`, summed over `m`
   using `JH_time` (`P(E_n) ≍ n^{-1/2}`).
+
+## JMarg — marginal local bound `P(J_n^H = a) ≤ K n^{-2}` — DONE (no new premise)
+- `split_le_set` (set-valued split), `iid_marg` (strong induction as planned), `JH_marg`.
