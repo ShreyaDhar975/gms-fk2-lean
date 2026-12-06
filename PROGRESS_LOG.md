@@ -266,3 +266,14 @@ Standing rules, carried over from GMS:
 
 ## JMarg — marginal local bound `P(J_n^H = a) ≤ K n^{-2}` — DONE (no new premise)
 - `split_le_set` (set-valued split), `iid_marg` (strong induction as planned), `JH_marg`.
+
+## FINDING: `prop-J^H-time-reg` proof gap
+- The paper asserts `P(sup_{j≤n}|X(-j,-1)| > A√n, J_m = n) ≼ e^{-a₀A√n/m} m^{-2}` "by the same
+  argument" as `eqn-J^H-long-exact-sup`. That argument gives `e^{-a₁R/√k}` with `k = n`, i.e.
+  `e^{-a₁A}`, with no `√n/m` gain. The paper's displayed integral also has a typo (`e^{-a₀As}` for
+  `e^{-a₀A/s}`). For `m ≪ √n` the event `J_m = n` is a big-jump event (`P ≈ m n^{-3/2}`), so the
+  `m^{-2}` factor is not the right size either.
+- Planned route: split `Σ_m` at `m = C√n`. Tail `Σ_{m>C√n} P(J_m=n) ≤ K/(C√n)` (`JH_marg`). For
+  `m ≤ C√n`, use a big-jump decomposition, or (cleaner) bound `P(E_n ∩ {sup > A√n})` through the
+  reversed-word representation `E_n = θ^{-(n+1)}FT n` (`JT_eq_preimage`). Then use regeneration at
+  the last time the reduced word length crosses... TBD. Possibly import as a premise if no clean route.
