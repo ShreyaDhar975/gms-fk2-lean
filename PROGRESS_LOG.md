@@ -339,3 +339,11 @@ Standing rules, carried over from GMS:
 - PAPER ERROR: `prop-no-tube` is false as printed when n/r² is small (Sheffield Lemma 3.13 gives a counterexample). We prove the bound with a constant prefactor C₀, which is what the paper's proof gives. Both downstream regimes are unaffected.
 - PAPER GAP REPAIRED: the exit argument in no-tube controls only one coordinate. The fix uses blocks reaching all four quadrants (`Blk0`, `not_Blk`), with positivity from the support theorem.
 - few-F-H and few-F-orders: statements are faithful; the proof goes through a renewal-in-count lemma (`measure_Qs_le`, `few_Q`).
+
+## 2026-12-07: §3.2 (`GMSFK2/NoOrderBounds.lean`): `I_burger_sup` DONE, `no_order_upper` DONE, `no_order_lower(_cond)` CONDITIONAL
+- I-burger-sup uses a simpler route than the paper's dyadic sum: the first both-counts-≥-m time plus Sheffield Lemma 3.13.
+- no-order-upper requires h, c ≥ 1.
+- Lower bound:
+  - parity Even(n+h+c) added;
+  - n ≥ C² replaced by n ≥ n₀(C), since the paper's version fails for small n;
+  - proved assuming `KQPos p`, the paper's step eqn-KQ-pos ("by GMS Thm A.1"). This is a hypothesis, NOT an Imported premise. OPEN: prove KQPos.
