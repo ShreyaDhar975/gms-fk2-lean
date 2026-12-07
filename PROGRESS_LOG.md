@@ -314,3 +314,13 @@ Standing rules, carried over from GMS:
 - Large n: corner-lower (box 4, ε/2) is summed over m ∈ [s, 2s], s = ⌊√n⌋, with s parity-matched values l ≤ 0. The events are disjoint (`JH_inj`).
 - Small n: the all-hamburger cylinder (`allH_pos`, `allH_sub`).
 - No new premise. Axioms: standard only.
+
+## 2026-12-07: `prop-bm-last-hit` DONE (`GMSFK2/BMLemmas.lean`, `bm_last_hit`)
+- Derived from a new premise `Imported.ReflectionMarkov`, which combines the Markov property at a fixed time with the reflection principle (Mörters–Peres Thm 2.21/2.5).
+- PAPER ERROR: the density constant should be e^{-u²/2t}/(2π√(t(1-t))), not 1/π. The paper's own proof gives 1/(2π). Downstream only the constant a₀ changes.
+- Stated for u > 0 (all uses), in CDF form.
+- Remaining Brownian lemmas:
+  - Z-last-hit (pending; constants recorded in docstring);
+  - last-unconditioned: needs the strong Markov property at hitting times;
+  - bm-last-cond and bm-uniform: need conditioned-BM Markov / regular conditional laws;
+  - bm-point-asymp.

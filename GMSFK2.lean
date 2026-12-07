@@ -42,3 +42,4 @@ import GMSFK2.DSetup
 import GMSFK2.Intro
 import GMSFK2.CornerLower
 import GMSFK2.TimeLower
+import GMSFK2.BMLemmas
