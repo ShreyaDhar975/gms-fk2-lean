@@ -385,3 +385,10 @@ Standing rules, carried over from GMS:
   - v ∈ ℝ, ε, ζ > 0 (generalizations);
   - paper typo Ê ⊆ {τ̂_u > σ}.
 - OPEN: `prop-bm-uniform`. It needs a last-exit decomposition of Ẑ at τ̂ (not a stopping time): grid discretization plus continuity of P_t^{u,v}.
+
+## 2026-12-07: `prop-last-conv` DONE (`GMSFK2/LastConv.lean`, `last_conv`)
+- Uses Mathlib's `levyProkhorovDist`, uniformly in m ∈ [√n/C, C√n].
+- New premise `Imported.MeanderMinNoAtom`: the meander's min of Û over [a,1] has no atom (Shimura/Garbit, Mörters–Peres 2.21/2.11). The paper's uniform conditions 2 and 3 are derived from it by compactness.
+- Paper slip: {τ̂_u = 0} = {Û(1) < u}, not {sup Û < u}.
+- τ̂ convention `lcTau` agrees with the paper a.s.; `lcTau_eq_lastHit` relates it to the project's `lastHit`.
+- The discrete triple equals lcPsi exactly (`lc_triple_eq`), so no rounding error term is needed.
