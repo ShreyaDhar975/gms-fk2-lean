@@ -16,3 +16,7 @@ path = "../gms-cone-times-lean"
 
 [[lean_lib]]
 name = "GMSFK2"
+
+# The AI-generated finite-volume paper (source/finite_volume_proof_reviewed.tex).
+[[lean_lib]]
+name = "FV"
