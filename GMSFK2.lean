@@ -46,3 +46,4 @@ import GMSFK2.BMLemmas
 import GMSFK2.IntervalRegVar
 import GMSFK2.FewF
 import GMSFK2.NoOrderBounds
+import GMSFK2.BMLemmas2

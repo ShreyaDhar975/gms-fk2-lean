@@ -347,3 +347,13 @@ Standing rules, carried over from GMS:
   - parity Even(n+h+c) added;
   - n ≥ C² replaced by n ≥ n₀(C), since the paper's version fails for small n;
   - proved assuming `KQPos p`, the paper's step eqn-KQ-pos ("by GMS Thm A.1"). This is a hypothesis, NOT an Imported premise. OPEN: prove KQPos.
+
+## 2026-12-07: `prop-Z-last-hit` (T=1, u>0) and `prop-bm-point-asymp` DONE (`GMSFK2/BMLemmas2.lean`)
+- New premises:
+  - `CorrBMDecomp`: Cholesky decomposition with a continuous version (Karatzas–Shreve §3.4).
+  - `IndepTimeEval`: evaluation of an independent BM at a random time (Kallenberg Lemma 3.11).
+  - `ZMarkovHeatKernel`: Markov property at t=1/2 plus a Dirichlet heat-kernel lower bound (Mörters–Peres, Chung–Zhao). NOTE: this merges two classical facts and is close in content to the paper's own one-line step; a candidate for splitting later.
+- Z-last-hit: the paper's range (0,1) should read (0,T). Only T=1 is done; general T needs Brownian scaling.
+- REMAINING: last-unconditioned, bm-last-cond, bm-uniform. Notes for these:
+  - the window should be [T-ε₁², T);
+  - H_b^ζ should read H_u^ζ.
