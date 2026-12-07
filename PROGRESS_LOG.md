@@ -333,3 +333,9 @@ Standing rules, carried over from GMS:
   - In interval-reg-var, Y is ℕ-valued with Y ≥ 1. This is implicit in the paper and a WLOG.
   - P-interval-reg-var runs the paper's argument directly on the word: the last-order-free-time decomposition `IntEv_prob`.
 - Internal `Ssum` was renamed `rvSsum` (name clash with IIDSum).
+
+## 2026-12-07: §5.2 DONE (`GMSFK2/FewF.lean`): `few_F_H`, `few_F_H'`, `few_F_orders`, `no_tube`
+- No new premises.
+- PAPER ERROR: `prop-no-tube` is false as printed when n/r² is small (Sheffield Lemma 3.13 gives a counterexample). We prove the bound with a constant prefactor C₀, which is what the paper's proof gives. Both downstream regimes are unaffected.
+- PAPER GAP REPAIRED: the exit argument in no-tube controls only one coordinate. The fix uses blocks reaching all four quadrants (`Blk0`, `not_Blk`), with positivity from the support theorem.
+- few-F-H and few-F-orders: statements are faithful; the proof goes through a renewal-in-count lemma (`measure_Qs_le`, `few_Q`).
