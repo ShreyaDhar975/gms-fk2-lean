@@ -427,3 +427,13 @@ Standing rules, carried over from GMS:
   - upper-bound containment uses the realized h.
 - No new premises. BMNotAtMin (from GMS, through J_reg_var) is used in FK2 for the first time.
 - Not needed: no-order-endpoint, thm-local-conv, interval/corner item 3.
+
+## 2026-12-07: §3.6 DONE (`GMSFK2/Endpoint.lean`): `prop_K_uniform`(+zeta), `prop_endpoint_realization`, `prop_bdy_regularity`, `prop_no_order_endpoint`
+- New premises:
+  - `CorrBMExists`;
+  - `MeanderQuadSM`: the meander satisfies the IsQuadSM strong-Markov disintegration (GMS I Lemma 3.1, Shimura §3). REVIEW: IsQuadSM bundles law, start and Markov properties.
+- PAPER GAPS REPAIRED:
+  - eqn-R_n(x)-lower needs orders, not burgers (`ep_time_lower_ord`);
+  - the cell cover leaves a band uncovered (fixed in `ep_cover`);
+  - the unbounded top band is not covered by K-uniform, handled separately (`ep_top`).
+- Typo: F^H_{n,m_c^δ} should read F^H_{n,b}.

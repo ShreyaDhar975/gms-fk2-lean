@@ -54,3 +54,4 @@ import GMSFK2.LastConv
 import GMSFK2.BMUniform
 import GMSFK2.CornerLocal
 import GMSFK2.EmptyProb
+import GMSFK2.Endpoint
