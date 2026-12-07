@@ -291,3 +291,12 @@ Standing rules, carried over from GMS:
     factor survive), and `N_H` is monotone, so `N_H(b) ≤ M` on the right block. The blocks are
     independent: `P ≤ P(E_a)·P(J_{M+1} ≥ b+1) ≤ (CE/√a)(CJ(M+1)/√(b+1))`;
   * small `n`: trivial, since `|X(-j,-1)| ≤ j ≤ n ≤ A√n` when `A ≥ N`.
+
+## 2026-12-07: Intro and D-setup
+- `GMSFK2/Intro.lean`:
+  - `prop-partition-function-equiv` (word identity fully proved; map side via `FKMapModel` + `Imported.SheffieldBijection`);
+  - `prop-I-reg-var` and `prop-P-reg-var` (from GMS `I_reg_var` and `P_reg_var`);
+  - `prop-bm-tip` (`Imported.BMTip`; condition 1 is stated for t ∈ (0,1], since the paper's t = 0 case is false; the start at 0 is made explicit).
+- `GMSFK2/DSetup.lean`:
+  - `lem-D-equiv`, `lem-D-law`, `lem-D-formulas`, with no imports;
+  - the paper's off-by-one is corrected: J_{n,r}+1 =_d J_r.
