@@ -449,3 +449,12 @@ Standing rules, carried over from GMS:
 - Results 7–8: deterministic reduction (`fva_avoid_of_ABC`, `fva_cone_strict_of_avoid`). The a.s. part is OPEN. Lemma 7(A) needs Williams time reversal and Blumenthal 0-1.
 - Not done: 2, 3, 4, 9, 10.
 - **FINDING (affects the GMS cone-times repo, already pushed):** `GMS.Imported.ConeRegular` is FALSE as stated. Its H4 quantifies over all t, and fails at the first return to a local-min level (`fva_H4_fails_at_local_min`, deterministic half). Consequently `thm_cone_limit` items 2 and 4 are vacuous. Fix: restrict H4 to cone times (`fva_ConeRegCone`; `fva_uZ_tendsto_left/right` re-derive what is needed). TODO: repair in gms-cone-times-lean and push.
+
+## 2026-12-07: FV results 44, 45, 51, 57 DONE (`FV/Resample.lean`, `FV/Deterministic.lean`, `FV/EndpointCount.lean`)
+- No premises.
+- Results 44, 45 (resampling): `er_exterior`, `er_selected`. The factorization uses interior/exterior independence instead of the paper's letter-weight argument.
+- Result 51 (deterministic bulk cone analysis): `bulk_cone_limits`, `_strict`, `_perturb`, `_strict_persist`. The perturbation holds outside a countable exceptional set of q.
+- Result 57 (Prop 15.1): exact computations.
+  - Q_n[X_{2n}=F] = 2p/(1+p).
+  - Q_n[τ^{1,2}=2] = (p/4)u_{n−1}/u_n.
+  - τ is uncapped; the threshold is i−φ(i) ≥ nr−1.
