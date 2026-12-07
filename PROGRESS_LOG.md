@@ -308,3 +308,9 @@ Standing rules, carried over from GMS:
   - Left block: own natural scale; `JH_local_lower` plus `JH_local_reg` (C=2, q=1/2).
   - Cheeseburger subadditivity (`cB_total_le`), then the block-independence sum (`comb_lower`).
 - Imports used: SheffieldCoupling, BMSupport, plus those of JH_local and JH_local_reg. No new premise. Axioms: standard only.
+
+## 2026-12-07: `prop-J^H-time-lower` DONE (`GMSFK2/TimeLower.lean`, `JH_time_lower`)
+- Result: for all n ≥ 1, c/√n ≤ P(E_n, N_c(X(-n,-1)) ≤ ε√n). Uses the paper's route.
+- Large n: corner-lower (box 4, ε/2) is summed over m ∈ [s, 2s], s = ⌊√n⌋, with s parity-matched values l ≤ 0. The events are disjoint (`JH_inj`).
+- Small n: the all-hamburger cylinder (`allH_pos`, `allH_sub`).
+- No new premise. Axioms: standard only.
