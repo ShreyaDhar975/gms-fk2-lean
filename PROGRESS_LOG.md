@@ -324,3 +324,12 @@ Standing rules, carried over from GMS:
   - last-unconditioned: needs the strong Markov property at hitting times;
   - bm-last-cond and bm-uniform: need conditioned-BM Markov / regular conditional laws;
   - bm-point-asymp.
+
+## 2026-12-07: §4.1 DONE (`GMSFK2/IntervalRegVar.lean`): `sum_reg_var`, `interval_reg_var`, `P_interval_reg_var`
+- (1+o_{k/n}(1)) is read as: ∀ε ∃δ,N, ∀ n ≥ N, 1 ≤ k ≤ δn, |ratio − 1| ≤ ε. This is uniform in k ≥ 1.
+- New premise: `Imported.UniformConvergenceSV` (BGT Thm 1.2.1). Only `interval_reg_var` uses it. `P_interval_reg_var` uses monotonicity instead.
+- Deviations:
+  - `Measurable g` is assumed in sum-reg-var.
+  - In interval-reg-var, Y is ℕ-valued with Y ≥ 1. This is implicit in the paper and a WLOG.
+  - P-interval-reg-var runs the paper's argument directly on the word: the last-order-free-time decomposition `IntEv_prob`.
+- Internal `Ssum` was renamed `rvSsum` (name clash with IIDSum).
