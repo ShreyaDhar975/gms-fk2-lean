@@ -373,3 +373,15 @@ Standing rules, carried over from GMS:
   - cont uses coordinatewise closeness, which is stronger;
   - abs-cont uses U(2A), which is what the paper's argument actually yields.
 - Paper typos noted: K_{n,m_h} should be K_{n,m_{h'}} in cont; "realization of X_{K+1}…X_n" should be "X_1…X_K" in reg.
+
+## 2026-12-07: `prop-last-unconditioned`, `prop-bm-last-cond` (both displays) DONE (`GMSFK2/BMLemmas3.lean`)
+- Also proved: `E_bound` for general T, via Brownian scaling.
+- New premises: StrongMarkovHit, GamblersRuin, WedgeExit (Burkholder/Bañuelos–Smits), QuadSurvivalLower (cone survival ≥ c·min(1,z); Bañuelos–Smits/Shimura).
+  - NOTE: QuadSurvivalLower is the paper's display eqn-last-markov0'. It is a classical cone fact, but a candidate for derivation later.
+- The quadrant-conditioned Ẑ enters as the hypothesis `IsQuadSM` (strong Markov disintegration; GMS Lemma 3.1).
+- Deviations:
+  - window [T−ε₁², T);
+  - H_u^ζ;
+  - v ∈ ℝ, ε, ζ > 0 (generalizations);
+  - paper typo Ê ⊆ {τ̂_u > σ}.
+- OPEN: `prop-bm-uniform`. It needs a last-exit decomposition of Ẑ at τ̂ (not a stopping time): grid discretization plus continuity of P_t^{u,v}.
