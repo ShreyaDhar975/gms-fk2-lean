@@ -437,3 +437,7 @@ Standing rules, carried over from GMS:
   - the cell cover leaves a band uncovered (fixed in `ep_cover`);
   - the unbounded top band is not covered by K-uniform, handled separately (`ep_top`).
 - Typo: F^H_{n,m_c^δ} should read F^H_{n,b}.
+
+## 2026-12-07: FV result 16 (`lem:outer-depth`) DONE (`FV/OuterBoundaryTree.lean`)
+- Covers the critical GW height tail and B-tail, with no variance assumption (FV_PLAN issue 12 confirmed). No premises.
+- Results 17–21 are not yet done. Their blockers are listed in the agent report: word-level decorated-forest construction, the Lukasiewicz link, results 19 → §5 eq:rw-survival-bound (chunk D1), and A2's results 8, 9.
