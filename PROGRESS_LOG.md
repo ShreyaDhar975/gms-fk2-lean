@@ -402,3 +402,18 @@ Standing rules, carried over from GMS:
 - Item 2 (Ẑ^{u,v} conditioned on its own last exit) is unused in the paper and not formalized.
 - CAUTION: premise `Imported.QuadBridgeKernel` (used only by `bm_uniform_of_quad`) quantifies over every ρ with IsQuadSM ∧ IsQuadMarkov. It is true only if those characterize Shimura's law. Prefer the κ-hypothesis versions; revisit.
 - Note for thm-local-conv: the restriction time s must be ≤ the left end of the time window.
+
+## 2026-12-07: §4.2 mostly DONE (`GMSFK2/CornerLocal.lean`)
+- Done:
+  - `interval_local_upper` (corrected) and `interval_local_lower`;
+  - `corner_to_interval` and its realization form;
+  - `corner_local_upper`, `corner_local_lower`.
+- No new premises.
+- PAPER ERROR: interval item 1 is false as printed (h=c=r=n, k=n/2). Fixed by adding the hypothesis (2r ≤ h∧c ∨ (h∧c)² ≤ Cn).
+- PAPER GAP REPAIRED:
+  - corner item 2: the stopping time P̲* fails, replaced by the first order-free time in [n−k/2, n−k/4] with a shifted count box;
+  - corner-to-interval: the window for the sup bound is extended.
+- Unused hypotheses dropped, including "h,c ≥ n^{ξ/2}" (ξ is undefined).
+- BLOCKED on thm-local-conv:
+  - interval item 3, which needs: ∀C,q ∃A,n*: P(sup_{j≤m}|X(1,j)| ≤ A√m | E_m^{h,c}) ≥ 1−q;
+  - corner item 3, which needs interval item 3.
