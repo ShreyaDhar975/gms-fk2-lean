@@ -441,3 +441,11 @@ Standing rules, carried over from GMS:
 ## 2026-12-07: FV result 16 (`lem:outer-depth`) DONE (`FV/OuterBoundaryTree.lean`)
 - Covers the critical GW height tail and B-tail, with no variance assumption (FV_PLAN issue 12 confirmed). No premises.
 - Results 17–21 are not yet done. Their blockers are listed in the agent report: word-level decorated-forest construction, the Lukasiewicz link, results 19 → §5 eq:rw-survival-bound (chunk D1), and A2's results 8, 9.
+
+## 2026-12-07: FV results 1, 5, 6 DONE; 7, 8 pathwise layer only (`FV/Brownian*.lean`)
+- Result 1: wedge-kernel corner asymptotics, from the eigenfunction-series definition. The link to the killed-BM density is still to be imported (`WedgeKernelSeries`).
+- Result 5: bi-domination.
+- Result 6: bi-mixtures (Mathlib Prokhorov).
+- Results 7–8: deterministic reduction (`fva_avoid_of_ABC`, `fva_cone_strict_of_avoid`). The a.s. part is OPEN. Lemma 7(A) needs Williams time reversal and Blumenthal 0-1.
+- Not done: 2, 3, 4, 9, 10.
+- **FINDING (affects the GMS cone-times repo, already pushed):** `GMS.Imported.ConeRegular` is FALSE as stated. Its H4 quantifies over all t, and fails at the first return to a local-min level (`fva_H4_fails_at_local_min`, deterministic half). Consequently `thm_cone_limit` items 2 and 4 are vacuous. Fix: restrict H4 to cone times (`fva_ConeRegCone`; `fva_uZ_tendsto_left/right` re-derive what is needed). TODO: repair in gms-cone-times-lean and push.
