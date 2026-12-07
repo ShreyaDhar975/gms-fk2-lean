@@ -48,3 +48,4 @@ import GMSFK2.FewF
 import GMSFK2.NoOrderBounds
 import GMSFK2.BMLemmas2
 import GMSFK2.KQPos
+import GMSFK2.NoOrderReg

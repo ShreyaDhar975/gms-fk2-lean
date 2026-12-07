@@ -364,3 +364,12 @@ Standing rules, carried over from GMS:
 - Unconditional results `no_order_lower_cond'` and `no_order_lower'`.
 - New premise `Imported.MeanderSupport`: the GMS meander law charges every open tube around a path in the open quadrant (Shimura 1985, Garbit 2009).
 - Proof: meander positivity, then locating K as the last visit (`KH_last`), then a compactness cover.
+
+## 2026-12-07: §3.3–3.4 DONE (`GMSFK2/NoOrderReg.lean`): `no_order_reg`, `no_order_cont`, `no_order_abs_cont`
+- No new premises.
+- Deviations:
+  - parity is added in cont and abs-cont;
+  - "realization" is read as positivity of the conditioning event;
+  - cont uses coordinatewise closeness, which is stronger;
+  - abs-cont uses U(2A), which is what the paper's argument actually yields.
+- Paper typos noted: K_{n,m_h} should be K_{n,m_{h'}} in cont; "realization of X_{K+1}…X_n" should be "X_1…X_K" in reg.
