@@ -300,3 +300,11 @@ Standing rules, carried over from GMS:
 - `GMSFK2/DSetup.lean`:
   - `lem-D-equiv`, `lem-D-law`, `lem-D-formulas`, with no imports;
   - the paper's off-by-one is corrected: J_{n,r}+1 =_d J_r.
+
+## 2026-12-07: `prop-J^H-corner-lower` DONE (`GMSFK2/CornerLower.lean`, `JH_corner_lower`)
+- Statement: parity condition Even(k+l+m) added, since it is necessary (`qJL_parity`). Otherwise the box is the paper's, [m²/C, Cm²] × [-Cm, εm/2].
+- Route: differs from the paper at its "δ small" step, which does not follow from `prop-J^H-local-reg`'s constants. See the module docstring.
+  - Right block (m₁ = m - ⌊δm⌋ hamburgers): Brownian-scale event from the support theorem along a linear target path (`point_good`), made uniform by a compactness cover (`finite_good`).
+  - Left block: own natural scale; `JH_local_lower` plus `JH_local_reg` (C=2, q=1/2).
+  - Cheeseburger subadditivity (`cB_total_le`), then the block-independence sum (`comb_lower`).
+- Imports used: SheffieldCoupling, BMSupport, plus those of JH_local and JH_local_reg. No new premise. Axioms: standard only.
