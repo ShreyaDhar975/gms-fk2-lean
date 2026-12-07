@@ -392,3 +392,13 @@ Standing rules, carried over from GMS:
 - Paper slip: {τ̂_u = 0} = {Û(1) < u}, not {sup Û < u}.
 - τ̂ convention `lcTau` agrees with the paper a.s.; `lcTau_eq_lastHit` relates it to the project's `lastHit`.
 - The discrete triple equals lcPsi exactly (`lc_triple_eq`), so no rounding error term is needed.
+
+## 2026-12-07: `prop-bm-uniform` DONE in averaged/disintegration form (`GMSFK2/BMUniform.lean`)
+- The last-exit identification is PROVED (`bu_last_exit`) by grid discretization, the fixed-time Markov property and dominated convergence.
+- Hypotheses on the objects:
+  - `IsQuadMarkov`: simple Markov at fixed times;
+  - `IsBridgeKernel κ`: regular conditional law given Ẑ(t), weakly continuous.
+- `bm_uniform` gives (i) kernel continuity and (ii) the averaged conditional law, both in Lévy–Prokhorov distance; `bm_uniform_restrict` is the version actually used in thm-local-conv.
+- Item 2 (Ẑ^{u,v} conditioned on its own last exit) is unused in the paper and not formalized.
+- CAUTION: premise `Imported.QuadBridgeKernel` (used only by `bm_uniform_of_quad`) quantifies over every ρ with IsQuadSM ∧ IsQuadMarkov. It is true only if those characterize Shimura's law. Prefer the κ-hypothesis versions; revisit.
+- Note for thm-local-conv: the restriction time s must be ≤ the left end of the time window.
