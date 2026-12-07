@@ -417,3 +417,13 @@ Standing rules, carried over from GMS:
 - BLOCKED on thm-local-conv:
   - interval item 3, which needs: ∀C,q ∃A,n*: P(sup_{j≤m}|X(1,j)| ≤ A√m | E_m^{h,c}) ≥ 1−q;
   - corner item 3, which needs interval item 3.
+
+## 2026-12-07: §5 and `thm-empty-prob` DONE (`GMSFK2/EmptyProb.lean`, `thm_empty_prob`)
+- Statement: ∀ε ∃N, ∀ n ≥ N, n^{−1−2μ−ε} ≤ P(X(1,2n)=∅) ≤ n^{−1−2μ+ε}.
+- PAPER ERROR: `prop-reduced-empty-event-prob` is false as printed. Since ξ > 2/3, E_n^1 = ∅, which would contradict the lower bound (proved: `ep5R_not_orig`). Fixed by replacing ξ^k with ξ^k/2 in N_n^k, K_n^k, E_n^k (k=0 unchanged). The exponent becomes −1−2μ+(1+μ)ξ^𝕜, which still tends to −1−2μ.
+- Proof reworkings:
+  - lower bound: recursive stack-clearing plus a finite net;
+  - reduced lemma: union bounds with no_tube, few_F_H' and wordlength_back;
+  - upper-bound containment uses the realized h.
+- No new premises. BMNotAtMin (from GMS, through J_reg_var) is used in FK2 for the first time.
+- Not needed: no-order-endpoint, thm-local-conv, interval/corner item 3.
