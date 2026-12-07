@@ -357,3 +357,10 @@ Standing rules, carried over from GMS:
 - REMAINING: last-unconditioned, bm-last-cond, bm-uniform. Notes for these:
   - the window should be [T-ε₁², T);
   - H_b^ζ should read H_u^ζ.
+
+## 2026-12-07: eqn-KQ-pos and `prop-no-order-lower` now UNCONDITIONAL (`GMSFK2/KQPos.lean`)
+- `KQPos` as stated in NoOrderBounds is FALSE (`not_KQPos`: for δC large the box lies at negative times). So `no_order_lower(_cond)` with hKQ are vacuous. Superseded.
+- Corrected statement `KQPos'` adds δC ≤ 1/2; the paper only uses δC ≤ 1/8. It is proved as `KQPos_holds`.
+- Unconditional results `no_order_lower_cond'` and `no_order_lower'`.
+- New premise `Imported.MeanderSupport`: the GMS meander law charges every open tube around a path in the open quadrant (Shimura 1985, Garbit 2009).
+- Proof: meander positivity, then locating K as the last visit (`KH_last`), then a compactness cover.
