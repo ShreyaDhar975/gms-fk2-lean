@@ -504,3 +504,10 @@ Standing rules, carried over from GMS:
 - New premise `FV.Imported.Blumenthal01Fin4` (Blumenthal 0-1 for 4 independent BMs, rational-time germ events; Mörters–Peres 2.7, Karatzas–Shreve 2.7.17). Reused LevelCross, HitJointLaw, FirstPassageBridgePrefix.
 - Route deviations: endpoint atoms via Blumenthal on the explicit bridge + time reversal (proved Brownian); atoms at b ≠ max(0,v) via an independent Gaussian "tent" shift + Fubini instead of strong Markov at the first hit; gap positivity by integrating the prefix-density premise over (s,v) and letting a → 1⁻.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk C: results 17–21 (FV/Outer*.lean, top FV/OuterUpper.lean)
+- 17 `fvc_raw_overshoot`, 18 `fvc_one_anchor` / `fvc_one_anchor_endpoint`, 19 `fvc_fp_tails` (γ = 2 − 2μ), 20 `fvc_fp_right_upper` (+ `fvc_fp_blocksum_tight`), 21 `fvc_outer_full_upper` (any root shift). Helpers: `fvc_treeMax` (GW per-tree max tail, no variance assumption), `fvc_xiMean` (E Ξ = 1), deterministic `fvc_outer_split`, `fvc_left_le`, `fvc_right_le`.
+- No new premises (SheffieldCoupling, LevelCross, HitJointLaw, NormalAttraction via JH_tail; ReducedWalkTail).
+- GAP (open): outer perimeter is the word formula (GMSI eqn-nu-discrete); its identification with map-level Len(∂M^∞(ℓ)) needs GMSI Lemma 2.7 (length part), not in gms-cone-times-lean (only `card_Minf`).
+- Deviations: sup over all F-times with `fvc_rootOK` (covers every root-surrounding loop in the M^in reading; stronger); hamburger colour + swapSeq; Wald-type per-tree bound replaces mirroring/invariance argument in 18; Chernoff on coin interleaving in 19; sub-probability "iid blocks" in 20; K_reg_var and FV results 8, 9 not needed.
+- Axioms: propext, Classical.choice, Quot.sound.
