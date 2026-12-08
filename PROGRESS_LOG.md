@@ -480,3 +480,11 @@ Standing rules, carried over from GMS:
 - No new premises. Prop 27 / Cor 29 inherit `fvd_BrownianGapPos` via the gap estimate.
 - Deviations: events B of the unread word must be NegDep (identity false otherwise); cross-multiplied conditional laws; constants b = min(ε₂/2,1/2), δ = min(1/4, ηb/4), q = 2^{-⌈2M⌉}; Cor 29 integral as lintegral of indicator.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FK II: thm-local-conv (GMSFK2/LocalConv.lean), item-interval-reg / item-corner-reg (GMSFK2/CornerReg.lean)
+- `local_conv`: existence of Mhat (prob. measure) with (i) weak convergence of the conditioned empty-word path, (ii) uniform LP-closeness of lcLaw to rescaled Mhat, (iii) Mhat∘ep_fwd is a quad SM for a correlated BM, (iv) LP convergence of the LocalEvent-conditioned law to κ(1,(h/√n,c/√n)) for any Markov κ satisfying IsQuadMarkov/IsBridgeKernel (explicit hypotheses; `QuadBridgeKernel` NOT used). Parity Even(n+h+c) required (LocalEvent empty otherwise).
+- Route deviation: weighted transfer (Lipschitz weight bounded via prop_endpoint_realization + no_order_lower_cond') in place of the paper's cell conditioning; avoids continuum boundary-thinness.
+- `cr_tight` (eqn-olP-reg, product form), `interval_local_reg`, `corner_local_reg` (+ RenewalTauberian).
+- Paper gap repaired: eqn-olP-reg is applied near the axes (h' ∈ [h−r,h+r], r ≤ C(h∧c)) where it fails; fixed for r > √n/(2C) with meander tightness + cl_Q_ge. Interval lemma generalized to n ≤ D(n−k). Interval-reg drops hypotheses k ≥ 1, r ≤ C(h∧c), h,c ≥ n^{ξ/2}.
+- No new premises (22 existing premises inherited wholesale, not minimized). Axioms: propext, Classical.choice, Quot.sound.
+- FK II is now fully formalized modulo the listed Imported premises.

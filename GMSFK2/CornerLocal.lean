@@ -10,8 +10,8 @@ import GMSFK2.JTime
 
 Lemma `prop-interval-local` (assertions 1, 2), Lemma `prop-corner-to-interval` and Proposition
 `prop-corner-local` (assertions 1, 2) of Gwynne–Sun (arXiv 1505.03375, tex l.1887–2099).
-The two regularity assertions (`item-interval-reg`, `item-corner-reg`) are **not** formalized; see
-"Blocked" below.
+The two regularity assertions (`item-interval-reg`, `item-corner-reg`) are proved in
+`GMSFK2/CornerReg.lean` (`interval_local_reg`, `corner_local_reg`); the "Blocked" note below is historical.
 
 ## Notation
 * `clRen X i`: `X(−i,−1)` contains no orders (`i = 0` allowed: the empty word).
@@ -85,7 +85,7 @@ Implicit constants are explicit `∃` placed before the universally quantified p
   regeneration at an order-free time is deterministic (`cl_tilde_det`).
 * `ℕ = {1, 2, …}`: `j ≥ 1` in `cEv`; `r, h, c ≥ 1` where needed.
 
-## Blocked: assertions `item-interval-reg` and `item-corner-reg`
+## (Historical, now resolved in CornerReg.lean) Blocked: assertions `item-interval-reg` and `item-corner-reg`
 `item-interval-reg` is the paper's `(eqn-olP-reg)`, which it takes from **Theorem `thm-local-conv`**
 (not yet proved). The precise input needed is the following tightness statement. For each `C > 1`
 and `q ∈ (0,1)` there are `A > 0` and `n_*` such that, for all `m ≥ n_*` and
