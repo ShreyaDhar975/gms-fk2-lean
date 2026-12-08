@@ -466,3 +466,11 @@ Standing rules, carried over from GMS:
 - Deviations: parity-corrected LLT (factor 2, Even(k+l+m)); compact sets as boxes.
 - OPEN: `renewal_cutoff_LLT` takes the paper's no-atom claim for max V (l.1437-1470) as explicit hypothesis `hNoAtom`; to be discharged.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk D1 (part): §5 U2 estimates, Lemmas 25, 26 (FV/Shield*.lean)
+- `fvd_rw_race` (eq:rw-race), `fvd_rw_gap` (eq:rw-gap, cross-multiplied, c ≥ 1), `fvd_shield_monotone` / `fvd_shieldOK_mono` (Lemma 25, deterministic for every stack), `fvd_shield_tilt` (Lemma 26).
+- New premises: `FV.Imported.ReducedWalkTail` (Berestycki–Da Silva arXiv:2512.05867 Cor 1.2, Props 3.5–3.6; θ ↔ π⁻¹ arccos ρ identification unchecked, FV_PLAN issue 4), `FV.Imported.HarrisProduct` (Harris inequality on product measures on ℤⁿ).
+- Deviations: Laplace/Gamma steps replaced by summation by parts + Chernoff; unconditioned O_m transfer needs m ≥ 1 (false at m = 0); only liminf O_m/m ≥ G proved/needed. Paper leaves implicit that reduced W_m has only cheeseburger orders (proved).
+- OPEN: `fvd_rw_gap` takes `fvd_BrownianGapPos` (P[G>0]=1, FV l.1814–1827) as hypothesis; it rests on sec:renewal-maximum (l.1437–1470), the same claim as RecordLLT's `hNoAtom`.
+- Results 27–29 (ShieldReg*) still in progress.
+- Axioms: propext, Classical.choice, Quot.sound.
