@@ -520,3 +520,11 @@ Standing rules, carried over from GMS:
 - Deviations: bridge/integrated conditions required only for fdd functionals (weaker hypothesis); quadrant excursion and Σ-killed bridge kernel defined by whitening transport (identification with the Σ-killed bridge not proved).
 - OPEN: independent existence of the excursion from the GMSI meander (l.546–561); downstream uses must take `∃ μ, fvx_IsExc …` or get it from Lemma 4's conclusion.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk C3: results 22–24 (FV/OuterArc*.lean, top FV/OuterArc.lean)
+- 22 `fvo_outer_forward_exits` (a.s. both coordinates go below W(t) right after every maximal forward cone interval; single common time u, stronger than paper). Recurrence `fvo_recurrent` proved.
+- 23 `fv_outer_positive_arc` (positive arc for every maximal proper child, both coordinates; stronger). 24 `fv_outer_liminf` (liminf n^{-1/2} outerLen > 0 for the root loop family).
+- New premise `FV.Imported.StrongMarkovStop` (strong Markov for IsCorrBM at Galmarino stopping functionals; Mörters–Peres 2.16, Karatzas–Shreve 2.6.15, Revuz–Yor III.3.7).
+- Hypotheses (not premises): h2a/h2b (reversed/shifted increments from rational times are correlated BMs — true for GMSI's two-sided ZB, link not formalized); 24 also takes `fvo_LoopBubbleConv` = conclusion of GMSI Lemmas 2.10/2.11/2.13 (GMSI's Lean proof goes through the false H4 `ConeRegular`, so it is NOT reused).
+- OPEN: ZB link for h2a/h2b; re-derive GMSI 2.10/2.11/2.13 under corrected `fva_ConeRegCone`; marked (non-root) families in 24; Len = word formula (same gap as 21).
+- Axioms: propext, Classical.choice, Quot.sound.
