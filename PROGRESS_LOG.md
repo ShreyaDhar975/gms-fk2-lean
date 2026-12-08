@@ -565,3 +565,12 @@ Standing rules, carried over from GMS:
 - PROVED: 49 `fvf_bulk_shield` (+ event identity, ρ = N case), eq:bulk-local-weight `fvf_bulk_local_weight` (with hypothesis `hgcont`: boundedness/uniform continuity of the marked kernel g_b, asserted by the paper), eq:bulk-fresh-F `fvf_bulk_fresh_F`.
 - Deviations: history hypothesis required on the whole cylinder; t ≥ 1/2; Core52 in forward coordinates on [0,2] (so the paper's final reversal/scaling step is not needed).
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk G: results 53, 55, 56 (Theorem 1.2), 58 (FV/Cones*.lean, top FV/Cones.lean)
+- `fv_thm_finite_cones (h11 : fvf_StmtThm11) (h48 : fvt_Stmt48) (hE1 : ∃ E, duration-1 excursion) (h13 : fvg_Hyp13 for every duration-2 excursion law) (hQc hQ) : fvg_Thm12 p hp0 hp1 Q` — all five items (coupling with X^n ~ Q_n and excursion e; uniform convergence; cone times = limits of admissible sequences incl. 2; v, u, direction convergence; maximal intervals; first times τ_n^{a,r} → τ^{a,r} < 2).
+- 53 `fvg_lem53(')` (T = 2), 55 `fvg_prop55` (a.s. coupling form, stronger), 58 `fvg_cor58`.
+- New premises: `FV.Imported.ExcStrongMarkovAC` (strong Markov + local abs. continuity of the excursion w.r.t. correlated BM at stopping times), `FV.Imported.SkorokhodTransfer` (Skorokhod representation with word transfer; marks as graph-carried law), `FV.Imported.ExcPathSupport` (excursion in the open quadrant at all interior times).
+- Route: 55 read off result 48's maximal-interval marks (Lemma 54, 46, 47 bypassed). Item 4 allows b = 0, c = 2 not in Q (stronger).
+- FINDING: `tauDisc` (FV/EndpointCount.lean) lacks 1 ≤ i, which makes Cor 58 false as written for a ≤ 0; used `fvg_tauDisc1 n a r = tauDisc n (max a n⁻¹) r` (paper's range 1 ≤ i ≤ 2n). Item 5 unaffected (a > 0).
+- Hypotheses carried: Theorem 1.1 and 48 (themselves conditional, see above), hE1, Prop 13's hac/hreg/hrev.
+- Axioms: propext, Classical.choice, Quot.sound.
