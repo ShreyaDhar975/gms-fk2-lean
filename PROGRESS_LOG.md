@@ -488,3 +488,12 @@ Standing rules, carried over from GMS:
 - Paper gap repaired: eqn-olP-reg is applied near the axes (h' ∈ [h−r,h+r], r ≤ C(h∧c)) where it fails; fixed for r > √n/(2C) with meander tightness + cl_Q_ge. Interval lemma generalized to n ≤ D(n−k). Interval-reg drops hypotheses k ≥ 1, r ≤ C(h∧c), h,c ≥ n^{ξ/2}.
 - No new premises (22 existing premises inherited wholesale, not minimized). Axioms: propext, Classical.choice, Quot.sound.
 - FK II is now fully formalized modulo the listed Imported premises.
+
+## FV chunk A: results 7, 8, 9, 10 (a.s.), 2–4 (fdd level) (FV/Brownian{AS,Dip*,NonReturn,Records,Entrance,Bridge,Ident*}.lean, top FV/BrownianA2.lean)
+- Lemma 7 `fva2d_levelAvoid`, Cor 8 `fva2d_cone_strict`, Lemma 9 `fva9_nonReturn`, Lemma 10 `fva_records` (+ `fva2r_records_after` with shifted-IsCorrBM hypothesis, `fva2r_records_rev`).
+- Step (A) of Lemma 7 (paper's own step) derived from Williams reversal + weak Markov + Borel–Cantelli on fast scales; steps (B), (C) need no premise (Gaussian increments + Fubini; no strong Markov).
+- Lemma 10 route: purely Brownian (cone-time existence, scaling, proved time-reversal invariance, Blumenthal, Cor 8); does not use late_F / discrete coupling.
+- Lemma 2: radial Bessel integral, normalization, entrance law, Scheffé (new), TV convergence j = 1, 2 (+ general j assuming limit mass 1). Lemmas 3, 4: one/two-time marginals; weak continuity of killed-bridge kernel proved. NOT done: excursion path measure existence, Lemma 3 for j ≥ 3, Lemma 4 for j = 2, path-space/monotone-class closure, D→W whitening in 2–4.
+- New premises: `FV.Imported.WilliamsReversal` (Williams 1974; Revuz–Yor VII 4.6), `WedgeKernelSeries` (inequality form; Carslaw–Jaeger §14, Bañuelos–Smits 1997), `ReflectionSup`, `Blumenthal01`, `WedgeKernelCK` (positivity + Chapman–Kolmogorov). Reused `GMS.Imported.ConeTimeExists`.
+- Deviations: one-sided motion on windows in (0,∞) (IsCorrBM is 0 for t ≤ 0); two-sided/time-reversed/locally-a.c. transfers and `fva_ConeRegCone` derivation not formalized. No false statements found.
+- Axioms: propext, Classical.choice, Quot.sound.
