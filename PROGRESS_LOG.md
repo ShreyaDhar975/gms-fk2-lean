@@ -542,3 +542,12 @@ Standing rules, carried over from GMS:
 - New premise `FV.Imported.MeanderEndpointDensity` (34a, 37): two consequences of the meander endpoint density c𝔥(z)e^{−Q/2} (Shimura 1985, Garbit 2009, Denisov–Wachtel 2015; tex lc-meander-density). CAUTION: stated for `GMS.PS.IsMeanderLaw` (weak limit of discrete conditioned paths), so implicitly includes the identification of that limit with the Brownian meander (GMSI Thm 5.1).
 - Deviations: Λ_n(√(δn)) → comparable Λ_n(√Δ); integer L; 30 sums the full shell series (no truncation); 31 support fact via summed `JH_corner_lower` instead of Brownian functional limit; 32 positive success prob from GMSI `blockA` instead of invariance principle; 33 blocks shrink by 4; 34 δ^{1+μ} as (δ/(1−δ))^{1+μ}, thin-strip ζ instead of ζ²; 36 final-strip threshold √(δn). Parity Odd(n+l).
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk E1: U4, results 38–43 (FV/LargeBlock*.lean, top FV/LargeBlock.lean)
+- 38 `fvl_large_block` / `fvl_large_block'` (hE from `thm_empty_prob`), CONDITIONAL on `hC : fvl_l_Centered p` (Lemma 39's centered estimate eq. lb-centered-local).
+- 39: locality `fvl_A_local`, `fvl_g_a_Local`; Markov/translation step `fvl_l_local`. `fvl_c_centered` derives `fvl_l_Centered` from 21/24 premises + `fvl_c_Coupling13` (GMSI Thm 1.13 coupling + 24's hypotheses; GMSI's Lean proof used false ConeRegular) + OPEN `fvl_c_Remaining` (paper's own argument l.4053–4119: envelope shrinking, right-endpoint convergence, b n → ∞, constant choice).
+- 40 `fvl_a_amp*` (Mathlib Hoeffding, no premise). 41 `fvl_uniform_root` (counting form; rigidity of rooted maps proved). 42 `fvl_reroot_ident`. 43 `fvl_witness_core`, `fvl_witness`. U4 dictionary in LargeBlockTransfer0/1, `fvl_good_D`.
+- GAP CLOSED: `fvl_bdryLen_outer` proves map-level bdryLen = `fvc_outerLen` (GMSI Lemma 2.7 length part), so results 21, 24 hold for the map-level perimeter.
+- New premise `FV.Imported.SheffieldReroot` (Sheffield 2016 §4.1 bijection, existence + uniqueness of the rerooted word in this encoding; hand-checked n = 1 only — REVIEW).
+- `fvl_Eml` is a verbatim copy of `fve_E`'s body.
+- Axioms: propext, Classical.choice, Quot.sound.
