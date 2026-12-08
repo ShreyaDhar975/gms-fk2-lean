@@ -535,3 +535,10 @@ Standing rules, carried over from GMS:
 - Deviations: Y given by explicit characterization; harmonicity of 𝔥 from kernel series + entrance identity; germ triviality via Scheffé TV convergence; a_j → 0 not monotone; rational discretization instead of measurable selection.
 - OPEN (hypotheses of 13 because the excursion is not independently constructed): `hac` (abs. continuity of the stopped excursion w.r.t. Y), `hreg` (cone regularity of the excursion on (0,1)), `hrev` (reversal invariance).
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk D2: results 30–37 (FV/Completion*.lean, 61 files, top FV/Completion.lean)
+- `fve_result30` … `fve_result37` (statements `fve_Stmt30` … `fve_Stmt37` in FV/CompletionDefs.lean). History conditioning stated for every finite word x, cross-multiplied (stronger than stopping-time realizations). 37 in Arzelà–Ascoli modulus form. Utilities `fve_potter_psi0/psi2`, `fve_fewF`.
+- `fve_Prem.ofGapPremises` uses `fvm_gapPos`, so no BrownianGapPos hypothesis.
+- New premise `FV.Imported.MeanderEndpointDensity` (34a, 37): two consequences of the meander endpoint density c𝔥(z)e^{−Q/2} (Shimura 1985, Garbit 2009, Denisov–Wachtel 2015; tex lc-meander-density). CAUTION: stated for `GMS.PS.IsMeanderLaw` (weak limit of discrete conditioned paths), so implicitly includes the identification of that limit with the Brownian meander (GMSI Thm 5.1).
+- Deviations: Λ_n(√(δn)) → comparable Λ_n(√Δ); integer L; 30 sums the full shell series (no truncation); 31 support fact via summed `JH_corner_lower` instead of Brownian functional limit; 32 positive success prob from GMSI `blockA` instead of invariance principle; 33 blocks shrink by 4; 34 δ^{1+μ} as (δ/(1−δ))^{1+μ}, thin-strip ζ instead of ζ²; 36 final-strip threshold √(δn). Parity Odd(n+l).
+- Axioms: propext, Classical.choice, Quot.sound.
