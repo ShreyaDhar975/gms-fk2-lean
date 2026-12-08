@@ -551,3 +551,9 @@ Standing rules, carried over from GMS:
 - New premise `FV.Imported.SheffieldReroot` (Sheffield 2016 §4.1 bijection, existence + uniqueness of the rerooted word in this encoding; hand-checked n = 1 only — REVIEW).
 - `fvl_Eml` is a verbatim copy of `fve_E`'s body.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk E3 (partial): results 46–48 (FV/Transfer*.lean, top FV/Transfer.lean)
+- Statements (FV/TransferDefs.lean): `fvt_Stmt46`, `fvt_Stmt47` (StrictMono φ added — false without it; drops the paper's "A_n tight under Q_n" hypothesis, stronger), `fvt_Stmt48` (tightness of W_n under Q_n, limits ≪ excursion, joint mark convergence), `fvt_StmtEndErr`.
+- PROVED: 47 `fvt_result47`; eq:fv-end-errors `fvt_end_errors` (every A); abstract core of 46 (`fvt_ac_close` diagonal argument via dominated convergence t → 1, `fvt_sub_limit`, `fvt_le_of_tendsto`).
+- OPEN: concrete 46 (per-δ domination l.4532–4542 needs eq:ed-density — excursion entrance density vs meander law — unavailable since the excursion is not constructed); 48 (mixture decomposition via 38/45, path tightness from 37, coupling eq:fv-path-coupling, mark transfer); U5. Agent stopped on usage budget.
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.
