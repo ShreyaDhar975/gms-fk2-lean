@@ -528,3 +528,10 @@ Standing rules, carried over from GMS:
 - Hypotheses (not premises): h2a/h2b (reversed/shifted increments from rational times are correlated BMs — true for GMSI's two-sided ZB, link not formalized); 24 also takes `fvo_LoopBubbleConv` = conclusion of GMSI Lemmas 2.10/2.11/2.13 (GMSI's Lean proof goes through the false H4 `ConeRegular`, so it is NOT reused).
 - OPEN: ZB link for h2a/h2b; re-derive GMSI 2.10/2.11/2.13 under corrected `fva_ConeRegCone`; marked (non-root) families in 24; Len = word formula (same gap as 21).
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk A3: results 11–13 (FV/NearFull*.lean, top FV/NearFull.lean)
+- 11 `fvn_blc_h_transform` (existence via premise; scaling and germ triviality PROVED for every Y satisfying the characterization `fvn_IsHProc`), 12 `fvn_blc_entrance_cones`, 13 `fvn_blc_near_full`.
+- New premises: `FV.Imported.WedgeKernelPolar` (killed heat kernel of correlated BM in the quadrant, whitened polar form, equality; Carslaw–Jaeger §14.10, Bañuelos–Smits 1997 (2.6)), `FV.Imported.DoobHTransform` (existence of the Doob h-transform conditioned to stay in the cone; Doob, Garbit 2009, Denisov–Wachtel 2015).
+- Deviations: Y given by explicit characterization; harmonicity of 𝔥 from kernel series + entrance identity; germ triviality via Scheffé TV convergence; a_j → 0 not monotone; rational discretization instead of measurable selection.
+- OPEN (hypotheses of 13 because the excursion is not independently constructed): `hac` (abs. continuity of the stopped excursion w.r.t. Y), `hreg` (cone regularity of the excursion on (0,1)), `hrev` (reversal invariance).
+- Axioms: propext, Classical.choice, Quot.sound.
