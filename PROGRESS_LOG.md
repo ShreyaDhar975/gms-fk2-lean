@@ -458,3 +458,11 @@ Standing rules, carried over from GMS:
   - Q_n[X_{2n}=F] = 2p/(1+p).
   - Q_n[τ^{1,2}=2] = (p/4)u_{n−1}/u_n.
   - τ is uncapped; the threshold is i−φ(i) ≥ nr−1.
+
+## FV chunk B: results 14, 15 (FV/RecordLLT.lean)
+- `renewal_bridge` (result 14): conditional path functional given J_m=k, L_m=l converges to the explicit Q_{s,v} (built from 4 independent BMs), uniformly on boxes S₀≤k/m²≤S₁, |l/m|≤V₀, for 1-Lipschitz bounded F on C([0,T],ℝ²).
+- `renewal_cutoff_LLT` (result 15): m³ P(J_m=k, L_m=l, NC ≤ a) → g_b(s,v) = 2 gJL(s,v) Q_{s,v}[M ≤ b].
+- New premise `FV.Imported.FirstPassageBridgePrefix` (Williams path decomposition / first-passage bridge prefix density; Revuz–Yor VI§3, XI§3; Fitzsimmons–Pitman–Yor 1993). Non-hitting of the 3D bridge is derived from it.
+- Deviations: parity-corrected LLT (factor 2, Even(k+l+m)); compact sets as boxes.
+- OPEN: `renewal_cutoff_LLT` takes the paper's no-atom claim for max V (l.1437-1470) as explicit hypothesis `hNoAtom`; to be discharged.
+- Axioms: propext, Classical.choice, Quot.sound.
