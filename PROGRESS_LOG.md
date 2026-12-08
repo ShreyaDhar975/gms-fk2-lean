@@ -557,3 +557,11 @@ Standing rules, carried over from GMS:
 - PROVED: 47 `fvt_result47`; eq:fv-end-errors `fvt_end_errors` (every A); abstract core of 46 (`fvt_ac_close` diagonal argument via dominated convergence t → 1, `fvt_sub_limit`, `fvt_le_of_tendsto`).
 - OPEN: concrete 46 (per-δ domination l.4532–4542 needs eq:ed-density — excursion entrance density vs meander law — unavailable since the excursion is not constructed); 48 (mixture decomposition via 38/45, path tightness from 37, coupling eq:fv-path-coupling, mark transfer); U5. Agent stopped on usage budget.
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk F (partial): U6, 49, eq:bulk-local-weight, Theorem 1.1 from explicit core (FV/Bulk*.lean, top FV/Bulk.lean)
+- Statement `fvf_StmtThm11` (FV/BulkDefs.lean): Z^n|[0,2] under Q_n converges weakly to a quadrant excursion law of duration 2 (`fvx_IsExcD` via whitening).
+- `fv_thm_finite_path (hCK) p hp0 hp1 (h48 : fvt_Stmt48) (hE : ∃ E, excursion law of duration 1) (hcore : fvf_Core52)` : `fvf_StmtThm11`. PROVED: Z^n = √2 W_n(1 − t/2), tightness from 48, interior positivity and endpoints → 0 from P ≪ E, subsequence principle + Lemma 4 (`fvx_integrated_quadrant`).
+- OPEN hypothesis `fvf_Core52` = the integrated bridge criterion along convergent subsequences (the real content of §14–15: Lemma 50, U7 convergence and prefix comparison, U8 barrier bridge, §15 exterior-conditioning argument). Also open: `hE` (excursion existence), result 48.
+- PROVED: 49 `fvf_bulk_shield` (+ event identity, ρ = N case), eq:bulk-local-weight `fvf_bulk_local_weight` (with hypothesis `hgcont`: boundedness/uniform continuity of the marked kernel g_b, asserted by the paper), eq:bulk-fresh-F `fvf_bulk_fresh_F`.
+- Deviations: history hypothesis required on the whole cylinder; t ≥ 1/2; Core52 in forward coordinates on [0,2] (so the paper's final reversal/scaling step is not needed).
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.

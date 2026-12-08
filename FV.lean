@@ -18,5 +18,6 @@ import FV.NearFull
 import FV.Completion
 import FV.LargeBlock
 import FV.Transfer
+import FV.Bulk
 /-! Root of the finite-volume formalization (source/finite_volume_proof_reviewed.tex).
 See source/FV_PLAN.md and PROGRESS_LOG.md. New modules: add imports above this comment. -/
