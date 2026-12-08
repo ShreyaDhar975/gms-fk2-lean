@@ -497,3 +497,10 @@ Standing rules, carried over from GMS:
 - New premises: `FV.Imported.WilliamsReversal` (Williams 1974; Revuz–Yor VII 4.6), `WedgeKernelSeries` (inequality form; Carslaw–Jaeger §14, Bañuelos–Smits 1997), `ReflectionSup`, `Blumenthal01`, `WedgeKernelCK` (positivity + Chapman–Kolmogorov). Reused `GMS.Imported.ConeTimeExists`.
 - Deviations: one-sided motion on windows in (0,∞) (IsCorrBM is 0 for t ≤ 0); two-sided/time-reversed/locally-a.c. transfers and `fva_ConeRegCone` derivation not formalized. No false statements found.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV sec:renewal-maximum (FV/RenewalMax*.lean, FV/RenewalGap*.lean)
+- `fvb_noAtom`: max V under Q_{s,v} has no atoms (discharges `hNoAtom`); `renewal_cutoff_LLT'` (result 15, unconditional modulo premises).
+- `fvm_gapPos : fvd_BrownianGapPos`; unconditional `fvd_rw_gap'`, `fvd_shield_regularize'` (Prop 27), `fvd_shield_inverse'` (Cor 29).
+- New premise `FV.Imported.Blumenthal01Fin4` (Blumenthal 0-1 for 4 independent BMs, rational-time germ events; Mörters–Peres 2.7, Karatzas–Shreve 2.7.17). Reused LevelCross, HitJointLaw, FirstPassageBridgePrefix.
+- Route deviations: endpoint atoms via Blumenthal on the explicit bridge + time reversal (proved Brownian); atoms at b ≠ max(0,v) via an independent Gaussian "tent" shift + Fubini instead of strong Markov at the first hit; gap positivity by integrating the prefix-density premise over (s,v) and letting a → 1⁻.
+- Axioms: propext, Classical.choice, Quot.sound.

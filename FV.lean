@@ -9,5 +9,7 @@ import FV.ShieldU2
 import FV.ShieldMono
 import FV.ShieldReg
 import FV.BrownianA2
+import FV.RenewalMax
+import FV.RenewalGap
 /-! Root of the finite-volume formalization (source/finite_volume_proof_reviewed.tex).
 See source/FV_PLAN.md and PROGRESS_LOG.md. New modules: add imports above this comment. -/
