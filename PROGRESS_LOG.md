@@ -474,3 +474,9 @@ Standing rules, carried over from GMS:
 - OPEN: `fvd_rw_gap` takes `fvd_BrownianGapPos` (P[G>0]=1, FV l.1814–1827) as hypothesis; it rests on sec:renewal-maximum (l.1437–1470), the same claim as RecordLLT's `hNoAtom`.
 - Results 27–29 (ShieldReg*) still in progress.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk D1 (rest): §7 R0–R4, Prop 27, Cor 28, Cor 29 (FV/ShieldReg*.lean)
+- `fvd_shield_probability` (eq:shield-probability), `fvd_shield_recognition`, `fvd_shield_condLaw`, `fvd_shield_condLaw_stop` (U3 + conditional law), `fvd_shield_regularize` (Prop 27), `fvd_shield_RN` (Cor 28), `fvd_shield_inverse` (Cor 29, M = s+1). Each has an `_of` form taking RaceBound/GapBound/Tilt.
+- No new premises. Prop 27 / Cor 29 inherit `fvd_BrownianGapPos` via the gap estimate.
+- Deviations: events B of the unread word must be NegDep (identity false otherwise); cross-multiplied conditional laws; constants b = min(ε₂/2,1/2), δ = min(1/4, ηb/4), q = 2^{-⌈2M⌉}; Cor 29 integral as lintegral of indicator.
+- Axioms: propext, Classical.choice, Quot.sound.
