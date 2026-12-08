@@ -24,7 +24,7 @@ FINDING (GMS I import `GMS.Imported.ConeRegular`): its H4 conjuncts quantify ove
 only cone times. In that form H4 fails almost surely for Brownian motion: let `s` be the argmin of
 `U` on `[0,1]` (a.s. interior, a local minimum) and `t` the first time after `1` at which `U`
 returns to `U(s)` (finite a.s. by recurrence). Then `U(s) = U(t)` and `U ≥ U(t)` on `[s,t]`, but
-`U ≥ U(s)` just left of `s` (see `fva_H4_fails_at_local_min`). Hence `Imported.ConeRegular` is false as stated.
+`U ≥ U(s)` just left of `s` (see `fva_H4_fails_at_local_min`). Hence `Imported.ConeRegular` was false as stated. (Fixed upstream in gms-cone-times-lean commit 1e4c067: H4 is now required only at cone times, matching `fva_ConeRegCone`.)
 `uZ_tendsto_left/right` only use H4 at the cone time `t`, which is what `fva_ConeRegCone` provides.
 -/
 
@@ -267,7 +267,7 @@ theorem fva_uZ_tendsto_right {Z : ℝ → ℝ × ℝ} (hZ : Continuous Z) (hR : 
 /-- The H4 conjunct of GMS I's `ConeReg` (quantified over all `t`) fails as soon as a coordinate
 has a local minimum `s` whose level is attained again at a later `t` with `U ≥ U(t)` on `[s,t]`
 (which happens almost surely for Brownian motion, e.g. at the first return after a local
-minimum). Hence `GMS.Imported.ConeRegular` is false as stated. -/
+minimum). Hence the original `GMS.Imported.ConeRegular` (H4 over all `t`) was false; upstream commit 1e4c067 restricts H4 to cone times. -/
 theorem fva_H4_fails_at_local_min {Z : ℝ → ℝ × ℝ} {s t : ℝ} (hst : s < t)
     (hmin : IsLocalMin (fun r => (Z r).1) s) (heq : (Z s).1 = (Z t).1)
     (hge : ∀ r ∈ Icc s t, (Z t).1 ≤ (Z r).1) :
