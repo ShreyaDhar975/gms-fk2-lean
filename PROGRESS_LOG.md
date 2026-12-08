@@ -511,3 +511,12 @@ Standing rules, carried over from GMS:
 - GAP (open): outer perimeter is the word formula (GMSI eqn-nu-discrete); its identification with map-level Len(∂M^∞(ℓ)) needs GMSI Lemma 2.7 (length part), not in gms-cone-times-lean (only `card_Minf`).
 - Deviations: sup over all F-times with `fvc_rootOK` (covers every root-surrounding loop in the M^in reading; stronger); hamburger colour + swapSeq; Wald-type per-tree bound replaces mirroring/invariance argument in 18; Chernoff on coin interleaving in 19; sub-probability "iid blocks" in 20; K_reg_var and FV results 8, 9 not needed.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV chunk A: Lemmas 2–4 at path level (FV/BrownianExc*.lean, top FV/BrownianExc.lean)
+- Lemma 2 for every j: `fvx_chain` (iterated entrance law / Chapman–Kolmogorov), `fvx_exc_mass`, `fvx_brj_mass`, `fvx_tv_times` (L¹ convergence of bridge densities to the excursion density).
+- Lemma 3: `fvx_identification(_law)` for all fdds; `fvx_IsExc_unique` (path-space uniqueness via Mathlib's evaluation-generated Borel σ-algebra on C(X,Y) + finite cylinders); `fvx_identification_path(_eq)`.
+- Lemma 4: `fvx_Kp_continuousAt` (strong Feller for the j-time bridge kernel), `fvx_integrated` (tightness + integrated criterion ⇒ convergence to an excursion law; Prokhorov from Mathlib), quadrant version `fvx_integrated_quadrant` via whitening homeomorphism (`fvx_white_cov`, `fvx_white_image`, ω = arccos(−p/(1−p))).
+- No new premises (only WedgeKernelCK).
+- Deviations: bridge/integrated conditions required only for fdd functionals (weaker hypothesis); quadrant excursion and Σ-killed bridge kernel defined by whitening transport (identification with the Σ-killed bridge not proved).
+- OPEN: independent existence of the excursion from the GMSI meander (l.546–561); downstream uses must take `∃ μ, fvx_IsExc …` or get it from Lemma 4's conclusion.
+- Axioms: propext, Classical.choice, Quot.sound.
