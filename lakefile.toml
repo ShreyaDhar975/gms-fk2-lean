@@ -1,7 +1,7 @@
 name = "GMSFK2"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["GMSFK2"]
+defaultTargets = ["GMSFK2", "FV"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -12,7 +12,8 @@ maxSynthPendingDepth = 3
 # Re-uses the formalization of Gwynne–Mao–Sun, "FK planar maps I: cone times".
 [[require]]
 name = "GMSConeTimes"
-path = "../gms-cone-times-lean"
+git = "https://github.com/ShreyaDhar975/gms-cone-times-lean"
+rev = "1e4c067162976e854b3553b2a7154cefe7ec3bbd"
 
 [[lean_lib]]
 name = "GMSFK2"
