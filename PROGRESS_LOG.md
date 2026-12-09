@@ -574,3 +574,11 @@ Standing rules, carried over from GMS:
 - FINDING: `tauDisc` (FV/EndpointCount.lean) lacks 1 ≤ i, which makes Cor 58 false as written for a ≤ 0; used `fvg_tauDisc1 n a r = tauDisc n (max a n⁻¹) r` (paper's range 1 ≤ i ≤ 2n). Item 5 unaffected (a > 0).
 - Hypotheses carried: Theorem 1.1 and 48 (themselves conditional, see above), hE1, Prop 13's hac/hreg/hrev.
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV: existence of the Brownian quadrant excursion (FV/ExcExist*.lean, top FV/ExcExist.lean)
+- `fvy_exc_exists` (wedge, every T > 0, reversal-invariant), `fvy_IsExc_rev` (every wedge excursion law is reversal-invariant), `fvy_excD_exists` (quadrant), `fvy_hE`.
+- Route deviation: space-time inversion of the h-process Y of Lemma 11, X(t) = (1 − t/T)·A·Y(t/(1 − t/T)); fdds of X equal the excursion fdds exactly (`fvy_X_fdd`, Markov induction + telescoping kernel identity); continuity at T from reversal symmetry of the fdds (`fvy_excLaw_rev`). Not the paper's meander gluing (l.546–561), no Kolmogorov extension.
+- Corollaries: `fv_thm_finite_path'` (Theorem 1.1 without hE), `fv_thm_finite_cones'` (Theorem 1.2 without hE1).
+- No new premises (WedgeKernelCK, GMS.FK2.Imported.CorrBMExists, DoobHTransform).
+- Still open: Prop 13's hac, hreg (and transport of the proved reversal invariance to `fvg_Hyp13`'s hrev form).
+- Axioms: propext, Classical.choice, Quot.sound.
