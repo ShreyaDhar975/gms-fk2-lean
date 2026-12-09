@@ -582,3 +582,9 @@ Standing rules, carried over from GMS:
 - No new premises (WedgeKernelCK, GMS.FK2.Imported.CorrBMExists, DoobHTransform).
 - Still open: Prop 13's hac, hreg (and transport of the proved reversal invariance to `fvg_Hyp13`'s hrev form).
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV result 48, item (1) tightness (FV/Transfer48*.lean, top FV/Transfer48.lean)
+- `fvt_result48_tight` (from h37, `fvu_Hyp38` = conclusion of `fvl_large_block'`, P(E_n) poly lower bound) and `fvt_result48_tight'` (discharged via `fve_result37`, `fvl_large_block'`, `thm_empty_prob`; remaining paper-internal input `fvl_l_Centered`). Conclusion: `fvt_TightAlong (fvt_Q p) fvt_W`.
+- Proved ingredients: Arzelà–Ascoli compacts `fvu_isCompact_osc`, `fvu_tight_of_osc`, block modulus from 37 `fvu_blockOsc_of_37`, mixture decomposition `fvu_mixture` (via 44/45, invariance of ι_n(a) under interior resampling), path coupling eq:fv-path-coupling `fvu_coupling` / `fvu_cpl_det`.
+- OPEN: item (2) P ≪ E (route documented: fva_bi_mixtures + fvt_Stmt46 + closed-set Slutsky + fvt_sub_limit) and item (3) marks. So `fvt_Stmt48` remains a hypothesis of Theorems 1.1/1.2.
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.
