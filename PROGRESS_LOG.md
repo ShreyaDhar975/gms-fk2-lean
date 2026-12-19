@@ -599,3 +599,10 @@ Standing rules, carried over from GMS:
 - `fvr_hrev` (reversal invariance, transported from `fvy_IsExc_rev`), `fvr_hac` (exact density of the excursion on [0,1] w.r.t. the h-process Y, bounded weight ρ_b; `fvr_core`, `fvr_density`, path-level extension `fvr_ext1`; then scaling), `fvr_hreg` (cone regularity on (0,1) via Cor 8 / Lemma 9 on rational windows, forward part via time-reversed windows, transferred with ExcStrongMarkovAC).
 - `fvg_hyp13_holds`, `fv_prop13` (Prop 13 for every duration-2 excursion law, unconditional modulo premises), `fv_thm_finite_cones''` (Theorem 1.2 without h13; still assumes Theorem 1.1 and result 48).
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## FV open items: Lemma 39 centred estimate, result 38 unconditional (FV/Open39*.lean, tops FV/Open39.lean, FV/Open39H2.lean)
+- `fvl_l_centered_holds'` : `fvl_l_Centered p`; `fvl_large_block_holds'` (result 38 without hC); `fvl_c_coupling13_holds` (GMSI Thm 1.13 coupling + 24's hypotheses).
+- `fvs_loopBubbleConv (G : Good Z Xs) : fvo_LoopBubbleConv Z Xs` — GMSI Lemmas 2.10/2.11/2.13 derived from GMSI's (now non-vacuous, after the ConeRegular fix) `Good` structure.
+- Root cone times at small/large scales a.s. (`fvs_rootTypes_ae`: MaximalRegular + Blumenthal01Fin4 + sign-flip symmetry; Brownian scaling at large scales), start enumeration `fvs_startEnum`, core event, constants, union bound with result 21 at two scales.
+- Deviation: `fvl_c_Remaining` as stated (arbitrary coupling with only 24's hypotheses) is NOT proved; bypassed by a direct route on GMSI's coupling.
+- No new premises (uses GMS thm_cone_limit premises incl. corrected ConeRegular, MaximalRegular, LoopRegular; FV premises of 21/24; Blumenthal01Fin4). Axioms: propext, Classical.choice, Quot.sound.
