@@ -594,3 +594,8 @@ Standing rules, carried over from GMS:
 - `fv_outer_positive_arc_ZB` (23 unconditional for ZB), `fv_outer_liminf_ZB` (24 for ZB given hX), `fv_outer_liminf_coupling` (24 for the GMSI Thm 1.13 coupling C, given only `fvo_LoopBubbleConv`; AllM/no-flex/convergence from GMSI `ae_allM`, `ae_noflex_all`, `C.hconv`).
 - Marked families: `fvw_outer_liminf_marked`, `fv_outer_liminf_marked_ZB` (abstract: recentred word sequences supplied with their own hX).
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## FV open items: Prop 13's excursion hypotheses (FV/Open13*.lean, top FV/Open13.lean)
+- `fvr_hrev` (reversal invariance, transported from `fvy_IsExc_rev`), `fvr_hac` (exact density of the excursion on [0,1] w.r.t. the h-process Y, bounded weight ρ_b; `fvr_core`, `fvr_density`, path-level extension `fvr_ext1`; then scaling), `fvr_hreg` (cone regularity on (0,1) via Cor 8 / Lemma 9 on rational windows, forward part via time-reversed windows, transferred with ExcStrongMarkovAC).
+- `fvg_hyp13_holds`, `fv_prop13` (Prop 13 for every duration-2 excursion law, unconditional modulo premises), `fv_thm_finite_cones''` (Theorem 1.2 without h13; still assumes Theorem 1.1 and result 48).
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.
