@@ -588,3 +588,9 @@ Standing rules, carried over from GMS:
 - Proved ingredients: Arzelà–Ascoli compacts `fvu_isCompact_osc`, `fvu_tight_of_osc`, block modulus from 37 `fvu_blockOsc_of_37`, mixture decomposition `fvu_mixture` (via 44/45, invariance of ι_n(a) under interior resampling), path coupling eq:fv-path-coupling `fvu_coupling` / `fvu_cpl_det`.
 - OPEN: item (2) P ≪ E (route documented: fva_bi_mixtures + fvt_Stmt46 + closed-set Slutsky + fvt_sub_limit) and item (3) marks. So `fvt_Stmt48` remains a hypothesis of Theorems 1.1/1.2.
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## FV open items: results 23–24 for GMSI's ZB (FV/OpenArc*.lean, top FV/OpenArc.lean)
+- h2a/h2b discharged for the two-sided ZB: `fvw_ZB_version` (measurable continuous version), `fvw_isCorrBM_shift`, `fvw_isCorrBM_rev` (every real q; explicit driving motions, joint Gaussian, two-sided covariance (|x|+|y|−|x−y|)/2, Mathlib `isPreBrownianReal_of_covariance`, `iIndepFun_of_covariance_eq_zero`).
+- `fv_outer_positive_arc_ZB` (23 unconditional for ZB), `fv_outer_liminf_ZB` (24 for ZB given hX), `fv_outer_liminf_coupling` (24 for the GMSI Thm 1.13 coupling C, given only `fvo_LoopBubbleConv`; AllM/no-flex/convergence from GMSI `ae_allM`, `ae_noflex_all`, `C.hconv`).
+- Marked families: `fvw_outer_liminf_marked`, `fv_outer_liminf_marked_ZB` (abstract: recentred word sequences supplied with their own hX).
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.
