@@ -619,3 +619,17 @@ Standing rules, carried over from GMS:
 - Proved: Borel measurability of the continuum mark `fvp_g_contMark_meas`, discrete-mark/affine-block identity `fvp_g_flexMark_eq`, piece law and joint mixture bound, component limits ≪ E, uniform thickening bound, closed-set + inner-regularity argument.
 - OPEN: `fvp_g_OpenComp` (paper: GMSI Cor 6.8 as reference via `cone_limit_no_burger`, transfer by 47 with 34a/34b, affine-window stability).
 - No new premises. Axioms: propext, Classical.choice, Quot.sound.
+
+## 2026-12-20 — FV/OpenComp*: component mark transfer (fvp_g_OpenComp) proved
+
+- `fvz_openComp : fvp_g_OpenComp p hp0 hp1 (fvp_g_xi p)`; corollaries `fvt_result48''`,
+  `fv_thm_finite_path_48''`, `fv_thm_finite_cones_48''`, `fv_thm_finite_both_48''` (hComp discharged).
+- New premises used in FV (already existing GMS premises): `GMS.Imported.CondSkorokhod`, `CondRecouple`,
+  `CondConeRegular`, `CondMaximalRegular` (needed by `GMS.PS.cone_limit_no_burger`). No new FV.Imported premise.
+- Deviations from paper route: (i) no excursion comparison / result 47 — direct domination by a reference law
+  carried by the graph of the continuum mark; (ii) conditioning on a shorter burger-free suffix ⌊θN⌋ (θ < a₀) so the
+  window lies in the two-sided-BM part; regular variation of J controls the change of conditioning event;
+  (iii) θ chosen so the marked point is rational (CondMaximalRegular covers rationals only). The hypothesis
+  "first marginal ≪ E" in `fvp_g_OpenComp` is unused.
+- `#print axioms`: [propext, Classical.choice, Quot.sound] for all five.
+- Remaining open hypothesis of Theorem 1.1: `fvf_Core52` (§14–15 core).
