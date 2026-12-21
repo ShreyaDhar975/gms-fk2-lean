@@ -613,3 +613,9 @@ Standing rules, carried over from GMS:
 - New premise `FV.Imported.MeanderFdd` (fdd density of the quadrant meander; Shimura 1985 Thm 2 / (3.2), Garbit 2009, Denisov–Wachtel 2015; like MeanderEndpointDensity, implicitly includes the identification of the IsMeanderLaw limit with the cone meander).
 - OPEN hypothesis `fvp_k_OpenGraph1` (single-window mark transfer, paper l.4600–4661, 4785–4813). Files FV/Open48G*.lean are an unfinished, uncommitted attempt at it (not imported).
 - Axioms: propext, Classical.choice, Quot.sound.
+
+## FV: reduction of the mark-transfer hypothesis (FV/Open48G*.lean, top FV/Open48G.lean)
+- `fvp_g_graph1(_of_comp)`: `fvp_k_OpenGraph1` from the smaller component-level Prop `fvp_g_OpenComp` (limits of block path + block mark under ℰ_M^l, with varying windows, are carried by the graph of the continuum mark). Primed corollaries `fvt_result48'`, `fv_thm_finite_path_48'`, `fv_thm_finite_cones_48'`, `fv_thm_finite_both_48'` take hComp instead of hG.
+- Proved: Borel measurability of the continuum mark `fvp_g_contMark_meas`, discrete-mark/affine-block identity `fvp_g_flexMark_eq`, piece law and joint mixture bound, component limits ≪ E, uniform thickening bound, closed-set + inner-regularity argument.
+- OPEN: `fvp_g_OpenComp` (paper: GMSI Cor 6.8 as reference via `cone_limit_no_burger`, transfer by 47 with 34a/34b, affine-window stability).
+- No new premises. Axioms: propext, Classical.choice, Quot.sound.
