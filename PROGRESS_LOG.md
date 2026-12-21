@@ -633,3 +633,20 @@ Standing rules, carried over from GMS:
   "first marginal ≪ E" in `fvp_g_OpenComp` is unused.
 - `#print axioms`: [propext, Classical.choice, Quot.sound] for all five.
 - Remaining open hypothesis of Theorem 1.1: `fvf_Core52` (§14–15 core).
+
+## 2026-12-21 — FV/Open52*: §14–15 core (fvf_Core52) proved; FV/Final: Theorems 1.1 and 1.2 with no open hypotheses
+
+- `fvq_core52 : fvf_Core52` and `fvq_thm_finite_path : fvf_StmtThm11` from library premises, result 48 and Prop 13.
+  `hgcont` proved (`fvqd_gcont`, marked kernel jointly continuous on ℝ³). Newly used existing premise:
+  `GMS.FK2.Imported.ZMarkovHeatKernel` (via `thm_empty_prob`). No new Imported premise; `QuadBridgeKernel` unused.
+- Deviations: no weighted meander Q_{α,y} / meander Markov-bridge property — the exterior conditioning also reveals the
+  first ⌊(1−t)M⌋ backwards letters, and the continuation converges to BM from (H,C)/√M weighted by the completion
+  kernel (`fvqb_CAT`); bridge identity from the simple Markov property of correlated BM (`fvqa_bridge`); eq.
+  bulk-barrier-small replaced by translation continuity of the killed-bridge kernel (`fvqa_KDShift`); Fubini choice of
+  continuity levels replaced by a robust-margin argument.
+- Statement corrections: the CAT interface needs the test functional to depend only on the path on (−∞, t] and a bound
+  F_j ≤ N^ν/2 on the prefix (`fvqb_StmtCAT2`); the window centre must avoid lattice points (two flexible intervals can
+  touch at the exact middle), so `fvqf_HypReg` uses an irrational centre near the middle.
+- `FV/Final.lean`: `fv_theorem_1_1` (Theorem 1.1) and `fv_theorem_1_2` (Theorem 1.2) assuming only `Imported.*`
+  premises (result 48 = `fvt_result48''`, Prop 13 = `fvg_hyp13_holds`).
+- Full `lake build` OK (19501 jobs). `#print axioms`: [propext, Classical.choice, Quot.sound].
