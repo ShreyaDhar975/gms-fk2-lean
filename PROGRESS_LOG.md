@@ -606,3 +606,10 @@ Standing rules, carried over from GMS:
 - Root cone times at small/large scales a.s. (`fvs_rootTypes_ae`: MaximalRegular + Blumenthal01Fin4 + sign-flip symmetry; Brownian scaling at large scales), start enumeration `fvs_startEnum`, core event, constants, union bound with result 21 at two scales.
 - Deviation: `fvl_c_Remaining` as stated (arbitrary coupling with only 24's hypotheses) is NOT proved; bypassed by a direct route on GMSI's coupling.
 - No new premises (uses GMS thm_cone_limit premises incl. corrected ConeRegular, MaximalRegular, LoopRegular; FV premises of 21/24; Blumenthal01Fin4). Axioms: propext, Classical.choice, Quot.sound.
+
+## FV open items: result 46 concrete, result 48 items (2)–(3) (FV/Open48*.lean, top FV/Open48.lean)
+- `fvp_meander_dom` (eq:ed-density + eq:ed-meander-comparison, path-level density depending only on the endpoint; proves λ = 2μ), `fvp_result46 : fvt_Stmt46` (concrete 46), `fvp_item2(')` (48 item 2: limits ≪ E, closed-set route, E need not be finite), `fvp_item3` (48 item 3 from hG), `fvt_result48 … (hG) : fvt_Stmt48`, corollaries `fv_thm_finite_path_48`, `fv_thm_finite_cones_48`, `fv_thm_finite_both_48`.
+- `fvp_k_graph_unique` (graph-carried measures with equal marginals are equal, non-measurable maps via Lusin–Souslin).
+- New premise `FV.Imported.MeanderFdd` (fdd density of the quadrant meander; Shimura 1985 Thm 2 / (3.2), Garbit 2009, Denisov–Wachtel 2015; like MeanderEndpointDensity, implicitly includes the identification of the IsMeanderLaw limit with the cone meander).
+- OPEN hypothesis `fvp_k_OpenGraph1` (single-window mark transfer, paper l.4600–4661, 4785–4813). Files FV/Open48G*.lean are an unfinished, uncommitted attempt at it (not imported).
+- Axioms: propext, Classical.choice, Quot.sound.
